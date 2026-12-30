@@ -294,7 +294,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v3.2.0</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v3.3.0</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -617,7 +617,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v3.2.0</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v3.3.0</div>
           </div>
         </div>
         <div class="subcard">
@@ -644,7 +644,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v3.2.0</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v3.3.0</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -674,7 +674,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='3.2.0';
+const VERSION='3.3.0';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -981,6 +981,56 @@ SONGS_EXTRA.forEach(([id,genero,nivel,title,artist,bassist,bpm,root,q,notas])=>{
   });
   SONGS.push({id,genero,nivel,title,artist,bassist,bpm,bars:2,root,q,tip:DICA_GENERO[genero],notes});
 });
+
+const SONGS_EXTRA2=[
+['pride-joy','Blues',2,'Pride and Joy','Stevie Ray Vaughan','Tommy Shannon',124,4,'dom7','28,35,40,43,45,43,40,38,28,35,40,43,45,43,40,38'],
+['thrill-gone','Blues',1,'The Thrill Is Gone','B.B. King','linha de estudo',90,11,'min7','35,42,47,46,44,42,40,42,35,42,47,46,44,42,40,39'],
+['red-house','Blues',2,'Red House','Jimi Hendrix','Noel Redding',72,11,'dom7','35,42,47,50,49,47,45,42,35,42,47,50,49,47,45,44'],
+['stormy-monday','Blues',2,'Stormy Monday','T-Bone Walker','linha caminhante',80,7,'dom7','31,38,43,47,46,43,41,38,31,38,43,47,46,43,41,40'],
+['hoochie','Blues',1,'Hoochie Coochie Man','Muddy Waters','linha de estudo',84,9,'dom7','33,40,45,43,42,40,38,40,33,40,45,43,42,40,38,36'],
+['born-bad-sign','Blues',2,'Born Under a Bad Sign','Albert King','Donald Dunn',96,1,'dom7','37,44,49,48,46,44,42,44,37,44,49,48,46,44,42,41'],
+['sweet-home','Blues',1,'Sweet Home Chicago','Robert Johnson','linha de estudo',112,4,'dom7','28,35,40,43,45,43,40,38,28,35,40,43,45,43,40,38'],
+['crossroads','Blues',2,'Crossroads','Cream','Jack Bruce',132,9,'dom7','33,40,45,48,47,45,43,40,33,40,45,48,47,45,43,42'],
+['boom-boom','Blues',1,'Boom Boom','John Lee Hooker','linha de estudo',108,4,'min7','28,28,35,28,28,28,38,35,28,28,35,28,28,40,38,35'],
+['mannish-boy','Blues',1,'Mannish Boy','Muddy Waters','linha de estudo',92,9,'dom7','33,33,40,33,33,33,43,40,33,33,40,33,33,45,43,40'],
+['mojo','Blues',2,'Got My Mojo Working','Muddy Waters','linha de estudo',126,4,'dom7','28,35,40,43,45,43,40,38,28,35,40,43,45,43,40,38'],
+['dust-broom','Blues',2,'Dust My Broom','Elmore James','linha de estudo',118,2,'dom7','38,45,50,53,52,50,48,45,38,45,50,53,52,50,48,47'],
+['oh-happy-day','Gospel',1,'Oh Happy Day','Edwin Hawkins Singers','linha de estudo',96,7,'maj','31,38,43,47,46,43,41,38,31,38,43,47,46,43,41,40'],
+['amazing-grace','Gospel',1,'Amazing Grace','tradicional','linha de estudo',72,7,'maj','0:31,4:38,8:43,12:42,16:40,20:38,24:36,28:38'],
+['total-praise','Gospel',2,'Total Praise','Richard Smallwood','linha de estudo',76,3,'maj','39,46,51,50,48,46,44,46,39,46,51,50,48,46,44,43'],
+['shackles','Gospel',2,'Shackles (Praise You)','Mary Mary','linha de estudo',92,0,'min7','36,43,48,46,44,43,41,43,36,43,48,46,44,43,41,40'],
+['stomp','Gospel',2,'Stomp','Kirk Franklin','linha de estudo',104,7,'min7','31,43,38,43,41,43,39,38,31,43,38,43,41,43,46,45'],
+['revolution-gospel','Gospel',2,'Revolution','Kirk Franklin','linha de estudo',98,2,'min7','38,50,45,50,48,50,46,45,38,50,45,50,48,50,53,51'],
+['hosanna','Gospel',1,'Hosanna','Kirk Franklin','linha de estudo',88,5,'maj','29,36,41,45,44,41,39,36,29,36,41,45,44,41,39,38'],
+['awesome-god','Gospel',1,'Our God Is an Awesome God','Rich Mullins','linha de estudo',92,7,'maj','31,38,43,42,40,38,36,38,31,38,43,42,40,38,36,35'],
+['i-smile','Gospel',2,'I Smile','Kirk Franklin','linha de estudo',100,8,'maj','32,39,44,48,47,44,41,39,32,39,44,48,47,44,41,40'],
+['love-theory','Gospel',3,'Love Theory','Kirk Franklin','linha de estudo',112,0,'min7','36,48,43,48,46,48,44,43,36,48,43,48,46,48,51,50'],
+['never-would','Gospel',2,'Never Would Have Made It','Marvin Sapp','linha de estudo',84,3,'maj','39,46,51,50,48,46,44,46,39,46,51,50,48,46,44,43'],
+['hes-able','Gospel',2,"He's Able",'Deitrick Haddon','linha de estudo',108,10,'min7','34,41,46,45,43,41,39,41,34,41,46,45,43,41,39,38'],
+['asa-branca','Forró & Sertanejo',1,'Asa Branca','Luiz Gonzaga','padrão de baião',104,2,'maj','38,33,38,45,38,33,38,45,43,38,43,50,43,38,43,50'],
+['qui-nem-jilo','Forró & Sertanejo',1,'Qui Nem Jiló','Luiz Gonzaga','padrão de baião',112,7,'maj','31,26,31,38,31,26,31,38,36,31,36,43,36,31,36,43'],
+['pagode-russo','Forró & Sertanejo',2,'Pagode Russo','Luiz Gonzaga','padrão de baião',120,9,'min','33,28,33,40,33,28,33,40,38,33,38,45,38,33,38,45'],
+['xote-meninas','Forró & Sertanejo',1,'Xote das Meninas','Luiz Gonzaga','padrão de xote',96,0,'maj','36,31,36,43,36,31,36,43,41,36,41,48,41,36,41,48'],
+['feira-caruaru','Forró & Sertanejo',2,'Feira de Caruaru','Luiz Gonzaga','padrão de baião',116,4,'maj','28,35,40,44,43,40,38,35,28,35,40,44,43,40,38,36'],
+['olha-ceu','Forró & Sertanejo',1,'Olha pro Céu','Luiz Gonzaga','padrão de xote',100,7,'maj','31,26,31,38,31,26,31,38,36,31,36,43,36,31,36,43'],
+['evidencias','Forró & Sertanejo',1,'Evidências','Chitãozinho & Xororó','padrão sertanejo',84,4,'maj','28,35,40,44,43,40,38,35,33,40,45,44,42,40,38,35'],
+['fio-cabelo','Forró & Sertanejo',1,'Fio de Cabelo','Chitãozinho & Xororó','padrão sertanejo',92,9,'maj','33,40,45,44,42,40,38,40,33,40,45,44,42,40,38,36'],
+['boate-azul','Forró & Sertanejo',1,'Boate Azul','Bruno & Marrone','padrão sertanejo',80,2,'min','38,45,50,48,46,45,43,45,38,45,50,48,46,45,43,42'],
+['pense-em-mim','Forró & Sertanejo',1,'Pense em Mim','Leandro & Leonardo','padrão sertanejo',96,7,'maj','31,38,43,47,46,43,41,38,31,38,43,47,46,43,41,40'],
+['ainda-ontem','Forró & Sertanejo',1,'Ainda Ontem Chorei de Saudade','João Mineiro & Marciano','padrão sertanejo',88,0,'maj','36,43,48,47,45,43,41,43,36,43,48,47,45,43,41,40'],
+['fogo-paixao','Forró & Sertanejo',1,'Fogo e Paixão','Wando','padrão sertanejo',90,5,'maj','29,36,41,45,44,41,39,36,29,36,41,45,44,41,39,38']
+];
+SONGS_EXTRA2.forEach(([id,genero,nivel,title,artist,bassist,bpm,root,q,notas])=>{
+  const notes=notas.split(',').map((tok,i)=>{
+    if(tok.includes(':')){const [st,m]=tok.split(':');return [parseInt(st,10),parseInt(m,10)];}
+    return [i*2,parseInt(tok,10)];
+  });
+  const dicas={'Blues':'Riff de estudo: shuffle no corpo, tônica pesada e espaço pro vocal.',
+    'Gospel':'Riff de estudo: sustente a harmonia e acentue junto com o coro.',
+    'Forró & Sertanejo':'Riff de estudo: tônica e quinta marcando o balanço, sem encher.'};
+  SONGS.push({id,genero,nivel,title,artist,bassist,bpm,bars:2,root,q,tip:dicas[genero],notes});
+});
+
 let activeSong=null,songBar=0,songNoteIdx=0;
 let songFiltroGenero='Todos',songFiltroNivel=0,songBusca='',songFiltroArtista='',songFiltroBaixista='';
 function getSong(){return SONGS.find(x=>x.id===activeSong)||null;}
@@ -1603,7 +1653,7 @@ function songNotesInBar(song,barIdx){
 }
 function renderSongs(){
   const list=$('songList');
-  const ordem=['Rock','Funk & Disco','Pop','Jazz & Fusion','Reggae','Samba & Bossa','Metal'];
+  const ordem=['Rock','Funk & Disco','Pop','Jazz & Fusion','Blues','Reggae','Samba & Bossa','Gospel','Forró & Sertanejo','Metal'];
   const busca=songBusca.trim().toLowerCase();
   const passa=x=>(songFiltroGenero==='Todos'||x.genero===songFiltroGenero)
     &&(!songFiltroNivel||x.nivel===songFiltroNivel)
@@ -1799,11 +1849,14 @@ function scheduleStep(stepGlobal,when){
       'Pop':{kick:[0,8],snare:[4,12],hat:[0,2,4,6,8,10,12,14]},
       'Jazz & Fusion':{kick:[0,10],snare:[4,12],hat:[0,4,8,12]},
       'Reggae':{kick:[8],snare:[8],hat:[0,4,8,12]},
-      'Samba & Bossa':{kick:[0,6,8,14],snare:[4,12],hat:[0,2,4,6,8,10,12,14]}
+      'Samba & Bossa':{kick:[0,6,8,14],snare:[4,12],hat:[0,2,4,6,8,10,12,14]},
+      'Blues':{kick:[0,8],snare:[4,12],hat:[0,3,4,7,8,11,12,15]},
+      'Gospel':{kick:[0,8],snare:[4,12],hat:[0,2,4,6,8,10,12,14]},
+      'Forró & Sertanejo':{kick:[0,6,8,14],snare:[4,12],hat:[0,2,4,6,8,10,12,14]}
     }[song.genero]||{kick:[0,8],snare:[4,12],hat:[0,2,4,6,8,10,12,14]};
-    if(bateria.kick.includes(step))playDrum(song.genero==='Samba & Bossa'?'zabumba':'kick',t);
+    if(bateria.kick.includes(step))playDrum(['Samba & Bossa','Forró & Sertanejo'].includes(song.genero)?'zabumba':'kick',t);
     if(bateria.snare.includes(step))playDrum('snare',t);
-    if(bateria.hat.includes(step))playDrum(song.genero==='Samba & Bossa'?'pandeiro':'hat',t);
+    if(bateria.hat.includes(step))playDrum(['Samba & Bossa','Forró & Sertanejo'].includes(song.genero)?'pandeiro':'hat',t);
     if(step===0)playHarmony({off:(song.root-state.root+12)%12,q:song.q},t);
     const found=song.notes.find(([st])=>st===barIdx*16+step);
     let note=null;
