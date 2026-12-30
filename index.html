@@ -299,7 +299,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.4.2</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.4.3</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -644,7 +644,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.4.2</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.4.3</div>
           </div>
         </div>
         <div class="subcard">
@@ -671,7 +671,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.4.2</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.4.3</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -702,7 +702,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='4.4.2';
+const VERSION='4.4.3';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -891,15 +891,23 @@ function pararPreviewSemRender(){previewGeracao++;previewAudio.pause();
   previewTocando=null;}
 function pararPreview(){pararPreviewSemRender();renderSongs();renderSongPanel();}
 previewAudio.addEventListener('ended',pararPreview);
+function termoBusca(song){
+  const tituloLimpo=song.title.replace(/\s*\(.*?\)\s*/g,'').trim();
+  if(song.importada||/^(Trecho|Linha IDMT)/.test(tituloLimpo))
+    return song.artist.replace(/IDMT-SMT-Bass/i,'').trim()||tituloLimpo;
+  return tituloLimpo+' '+song.artist.split('/')[0];
+}
 async function tocarPreview(id){
   const song=SONGS.find(x=>x.id===id);if(!song)return;
   if(previewTocando===id){pararPreview();return;}
+  if(/IDMT/.test(song.artist)){const btn=document.querySelector(`[data-preview="${id}"]`);
+    if(btn){btn.textContent='🎧 SEM PREVIEW (LINHA DE ESTUDO)';setTimeout(()=>renderSongs(),3000);}return;}
   if(typeof isPlaying!=='undefined'&&isPlaying&&typeof stopSequencer==='function')stopSequencer();
   previewAudio.pause();
   previewTocando=id;const geracao=++previewGeracao;renderSongs();renderSongPanel();
   try{
     if(!previewCache[id]){
-      const termo=encodeURIComponent(song.title.replace(/\s*\(.*?\)\s*/g,'')+' '+song.artist.split('/')[0]);
+      const termo=encodeURIComponent(termoBusca(song));
       const r=await fetch('https://itunes.apple.com/search?term='+termo+'&media=music&limit=5&country=BR');
       const j=await r.json();
       const achado=(j.results||[]).find(x=>x.previewUrl);
@@ -1625,7 +1633,7 @@ function renderSongs(){
          <button type="button" class="toggle-pill" data-preview="${song.id}">${previewTocando===song.id?'■ PARAR':'🎧 PREVIEW 30s'}</button>
          <button type="button" class="toggle-pill" data-fav="${song.id}" aria-label="Favoritar ${song.title}" style="flex:0 0 44px">${songFavoritas.has(song.id)?'★':'☆'}</button>
          <a class="toggle-pill" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center"
-            href="https://www.youtube.com/results?search_query=${encodeURIComponent(song.artist+' '+song.title.replace(/\s*\(.*?\)\s*/g,''))}">▶ COMPLETA ↗</a>
+            href="https://www.youtube.com/results?search_query=${encodeURIComponent(termoBusca(song)+(song.importada?' bass line':''))}">▶ COMPLETA ↗</a>
        </div>
      </div>`).join('');
   }).join('');
@@ -1672,7 +1680,7 @@ function renderSongPanel(){
   $('songTempoVal').textContent=`${state.bpm} BPM × ${state.speedPct}% = ${effectiveBpm()}`;
   $('songPlayBtn').textContent=isPlaying?'■ PARAR O LOOP':'▶ TOCAR EM LOOP';
   const yt=$('songYoutubeLink');
-  if(yt&&song)yt.href='https://www.youtube.com/results?search_query='+encodeURIComponent(song.artist+' '+song.title.replace(/\s*\(.*?\)\s*/g,''));
+  if(yt&&song)yt.href='https://www.youtube.com/results?search_query='+encodeURIComponent(termoBusca(song)+(song.importada?' bass line':''));
   const pv=$('songPreviewBtn');
   if(pv&&song)pv.textContent=previewTocando===song.id?'■ PARAR O PREVIEW':'🎧 PREVIEW 30s DO ORIGINAL';
   const notes=songNotesInBar(song,songBar);
