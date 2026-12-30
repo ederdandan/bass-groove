@@ -299,7 +299,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.2.0</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.3.0</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -504,6 +504,11 @@
             <button id="songFavFilter" class="toggle-pill" type="button">★ FAVORITAS</button>
           </div>
           <p class="hint" id="songCount"></p>
+          <div class="toggle-row" style="margin-bottom:8px">
+            <button id="importMidiBtn" class="toggle-pill" type="button">⬆ IMPORTAR MEU MIDI</button>
+            <input id="importMidiFile" type="file" accept=".mid,.midi,audio/midi" style="display:none">
+          </div>
+          <p class="hint" id="importMsg"></p>
           <div id="songList" class="groove-list"></div>
           <div id="songPanel" style="display:none">
             <div class="tab-head">
@@ -638,7 +643,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.2.0</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.3.0</div>
           </div>
         </div>
         <div class="subcard">
@@ -665,7 +670,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.2.0</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.3.0</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -695,7 +700,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='4.2.0';
+const VERSION='4.3.0';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -908,7 +913,52 @@ async function tocarPreview(id){
 let songFiltroGenero='Todos',songFiltroNivel=0,songBusca='',songFiltroArtista='',songFiltroBaixista='';
 let songFiltroAndamento='',songOrdenacao='nivel',songSoFavoritas=false;
 let songFavoritas=new Set(JSON.parse(localStorage.getItem('bassgroove_favoritas')||'[]'));
+try{JSON.parse(localStorage.getItem('bassgroove_importadas')||'[]').forEach(x=>SONGS.push(x));}catch(e){}
 function getSong(){return SONGS.find(x=>x.id===activeSong)||null;}
+function parseMidi(buf){
+  const d=new Uint8Array(buf);let p=0;
+  const txt=n=>{let t='';for(let i=0;i<n;i++)t+=String.fromCharCode(d[p++]);return t;};
+  const u32=()=>{const v=(d[p]<<24)|(d[p+1]<<16)|(d[p+2]<<8)|d[p+3];p+=4;return v>>>0;};
+  const u16=()=>{const v=(d[p]<<8)|d[p+1];p+=2;return v;};
+  if(txt(4)!=='MThd')throw new Error('não é MIDI');
+  u32();u16();const nTrk=u16();const ppq=u16();
+  const trilhas=[];let bpm=120;
+  for(let t=0;t<nTrk;t++){
+    if(txt(4)!=='MTrk')break;
+    const len=u32(),fim=p+len;let tick=0,status=0,nome='',prog=null;const notas=[];
+    const vlq=()=>{let v=0;while(true){const b=d[p++];v=(v<<7)|(b&127);if(!(b&128))break;}return v;};
+    while(p<fim){
+      tick+=vlq();let b=d[p];
+      if(b&128){status=b;p++;} 
+      const tipo=status&0xf0;
+      if(status===0xff){const meta=d[p++];const l=vlq();
+        if(meta===0x51&&l===3){const mpq=(d[p]<<16)|(d[p+1]<<8)|d[p+2];if(mpq>0)bpm=Math.round(60000000/mpq);}
+        if(meta===0x03)nome=txt(l);else p+=l;
+      }else if(status===0xf0||status===0xf7){const l=vlq();p+=l;}
+      else if(tipo===0x90){const nota=d[p++],vel=d[p++];if(vel>0)notas.push([tick,nota]);}
+      else if(tipo===0x80||tipo===0xa0||tipo===0xb0||tipo===0xe0){p+=2;}
+      else if(tipo===0xc0){prog=d[p++];}
+      else if(tipo===0xd0){p+=1;}
+      else break;
+    }
+    p=fim;
+    if(notas.length)trilhas.push({nome,prog,notas});
+  }
+  if(!trilhas.length)throw new Error('sem notas');
+  const ehBaixo=t=>/bass|baixo/i.test(t.nome)||(t.prog!==null&&t.prog>=32&&t.prog<=39);
+  const trilha=trilhas.find(ehBaixo)||trilhas.reduce((a,b)=>{
+    const media=t=>t.notas.reduce((s,n)=>s+n[1],0)/t.notas.length;
+    return media(b)<media(a)?b:a;});
+  const passo=ppq/4;
+  const vistos=new Set();const notes=[];
+  trilha.notas.forEach(([tick,nota])=>{
+    const step=Math.round(tick/passo);const chave=step+':'+nota;
+    if(!vistos.has(chave)&&nota>=24&&nota<=60){vistos.add(chave);notes.push([step,nota]);}
+  });
+  notes.sort((a,b)=>a[0]-b[0]);
+  const bars=Math.min(64,Math.max(1,Math.ceil((notes[notes.length-1][0]+1)/16)));
+  return {bpm,notes:notes.filter(n=>n[0]<bars*16),bars,trilha:trilha.nome||'trilha de baixo'};
+}
 
 const CHECKLIST=[
   {id:'c1',title:'1. Tônica + Bumbo',desc:'Tocar a tônica exatamente junto com o bumbo.',load:{grooveId:'rock8',scale:'penta_maj',muteBass:true,muteHarmony:true,speedPct:80}},
@@ -1528,7 +1578,7 @@ function songNotesInBar(song,barIdx){
 }
 function renderSongs(){
   const list=$('songList');
-  const ordem=['Rock','Funk & Disco','Pop','Jazz & Fusion','Blues','Reggae','Samba & Bossa','Samba & Pagode','Gospel','Forró & Sertanejo','Metal'];
+  const ordem=['Rock','Funk & Disco','Pop','Jazz & Fusion','Blues','Reggae','Samba & Bossa','Samba & Pagode','Gospel','Forró & Sertanejo','Metal','Importadas'];
   const busca=songBusca.trim().toLowerCase();
   const passa=x=>(songFiltroGenero==='Todos'||x.genero===songFiltroGenero)
     &&(!songFiltroNivel||x.nivel===songFiltroNivel)
@@ -1565,7 +1615,7 @@ function renderSongs(){
     if(!doGenero.length)return '';
     return `<div class="song-genre">${g}</div>`+doGenero.map(song=>
     `<div class="song-item">
-       <button type="button" class="chip-btn cyan ${activeSong===song.id?'active':''}" data-song="${song.id}"><strong>${activeSong===song.id&&isPlaying?'■ TOCANDO — toque pra parar · ':''}${song.title} · ${song.bpm} BPM</strong><span>${'●'.repeat(song.nivel)}${'○'.repeat(3-song.nivel)} nível ${song.nivel} · ${song.artist} — baixo de ${song.bassist} · ${song.padrao?'padrão no tom original':'✓ linha conferida'}</span></button>
+       <button type="button" class="chip-btn cyan ${activeSong===song.id?'active':''}" data-song="${song.id}"><strong>${activeSong===song.id&&isPlaying?'■ TOCANDO — toque pra parar · ':''}${song.title} · ${song.bpm} BPM</strong><span>${'●'.repeat(song.nivel)}${'○'.repeat(3-song.nivel)} nível ${song.nivel} · ${song.artist} — baixo de ${song.bassist} · ${song.importada?'importada do seu arquivo':song.padrao?'padrão no tom original':'✓ linha conferida'}</span></button>
        <div class="song-actions">
          <button type="button" class="toggle-pill" data-preview="${song.id}">${previewTocando===song.id?'■ PARAR':'🎧 PREVIEW 30s'}</button>
          <button type="button" class="toggle-pill" data-fav="${song.id}" aria-label="Favoritar ${song.title}" style="flex:0 0 44px">${songFavoritas.has(song.id)?'★':'☆'}</button>
@@ -2110,6 +2160,24 @@ function init(){
   $('songPrevBtn').addEventListener('click',()=>songStepTo(songNoteIdx-1));
   $('songNextBtn').addEventListener('click',()=>songStepTo(songNoteIdx+1));
   $('songPreviewBtn').addEventListener('click',()=>{if(activeSong)tocarPreview(activeSong);});
+  $('importMidiBtn').addEventListener('click',()=>$('importMidiFile').click());
+  $('importMidiFile').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{
+      const r=parseMidi(await f.arrayBuffer());
+      const titulo=f.name.replace(/\.(mid|midi)$/i,'').replace(/[-_]+/g,' ');
+      const song={id:'imp-'+Date.now(),genero:'Importadas',nivel:2,title:titulo,artist:'seu arquivo',
+        bassist:r.trilha,bpm:r.bpm,bars:r.bars,root:r.notes[0][1]%12,q:'min',importada:true,
+        tip:'Importada do seu arquivo MIDI ('+r.bars+' compassos, '+r.notes.length+' notas). Fica só neste aparelho.',
+        notes:r.notes};
+      SONGS.push(song);
+      try{const imp=SONGS.filter(x=>x.importada);localStorage.setItem('bassgroove_importadas',JSON.stringify(imp));}catch(err){}
+      $('importMsg').textContent='Importada: '+titulo+' — '+r.notes.length+' notas em '+r.bars+' compassos a '+r.bpm+' BPM.';
+      renderSongs();
+      const btn=document.querySelector('[data-song="'+song.id+'"]');if(btn)btn.click();
+    }catch(err){$('importMsg').textContent='Não consegui ler esse arquivo como MIDI. Exporte do Guitar Pro/Songsterr em .mid e tente de novo.';}
+    e.target.value='';
+  });
   $('songPlayBtn').addEventListener('click',()=>{
     if(isPlaying){stopSequencer();renderSongs();renderSongPanel();}
     else startSequencer().then(()=>{renderSongs();renderSongPanel();});
