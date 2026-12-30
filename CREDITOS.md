@@ -16,3 +16,7 @@ com os conjuntos de baixo elétrico baixados da mesma fonte pelo mesmo método
 As gravações vão embutidas no `index.html` (base64), cortadas em ~2,2 s sem recodificar,
 para o arquivo único funcionar offline. Sem as amostras (modo Sintetizado ou enquanto
 decodificam), o som é gerado por código.
+
+## Linhas de baixo
+
+Riffs de estudo conferidos um a um contra tablaturas/transcrições publicadas e gravações originais (fonte anotada na dica de cada música). Fontes consultadas: tTabs/TabCrawler, BigBassTabs, Musicnotes/Hal Leonard, Cifra Club, tutoriais de baixistas. Preview: iTunes/Apple Music. Completa: YouTube.
