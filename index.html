@@ -299,7 +299,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.1.2</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.2.0</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -638,7 +638,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.1.2</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.2.0</div>
           </div>
         </div>
         <div class="subcard">
@@ -665,7 +665,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.1.2</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.2.0</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -695,7 +695,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='4.1.2';
+const VERSION='4.2.0';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -825,8 +825,8 @@ const SONGS=[
   tip:'Funk em Lá menor subindo a pentatônica e resolvendo com espaço. Bolso fundo, nota curta.',
   notes:[[0,33],[3,33],[6,36],[8,38],[11,40],[14,38],[16,36],[19,33],[22,31],[24,33]]},
  {id:'want-you-back',genero:'Pop',nivel:3,title:'I Want You Back',artist:'The Jackson 5',bassist:'Wilton Felder',bpm:99,bars:2,root:8,q:'maj',
-  tip:'A descida melódica mais famosa da Motown (versão de estudo): o baixo canta junto com a voz.',
-  notes:[[0,44],[2,43],[4,41],[6,39],[8,37],[10,36],[12,34],[14,32],[16,37],[18,39],[20,41],[22,43],[24,44]]},
+  tip:'A descida do refrão em Lá bemol maior: Ab–G–F–Eb–Db–C–Bb–Ab, a escala descendo cantando junto. Fonte: transcrição publicada conferida em 30/12/2026.',
+  notes:[[0,44],[3,43],[6,41],[8,39],[11,37],[14,36],[16,34],[19,32],[24,37],[27,39],[30,41]]},
  {id:'stayin-alive',genero:'Pop',nivel:1,title:"Stayin' Alive",artist:'Bee Gees',bassist:'Maurice Gibb',bpm:104,bars:2,root:5,q:'min7',
   tip:'Disco em Fá menor: tônica e oitava marchando sem parar. Regularidade é tudo.',
   notes:[[0,29],[2,41],[4,29],[6,41],[8,29],[10,41],[12,32],[14,34],[16,29],[18,41],[20,29],[22,41],[24,29],[26,41],[28,36],[30,34]]},
@@ -837,17 +837,17 @@ const SONGS=[
   tip:'Vamp em Fá menor: tônica, terça menor e quarta desenhando o acorde com elegância.',
   notes:[[0,29],[4,32],[8,34],[12,32],[16,29],[20,32],[24,36],[28,34]]},
  {id:'stir-it-up',genero:'Reggae',nivel:1,title:'Stir It Up',artist:'Bob Marley',bassist:'Aston “Family Man” Barrett',bpm:76,bars:2,root:9,q:'maj',
-  tip:'Reggae é espaço: tônica no tempo forte, quinta respondendo, e silêncio trabalhando a favor.',
-  notes:[[0,33],[6,40],[8,33],[14,38],[16,33],[22,40],[24,36],[30,38]]},
- {id:'is-this-love',genero:'Reggae',nivel:1,title:'Is This Love',artist:'Bob Marley',bassist:'Aston “Family Man” Barrett',bpm:68,bars:2,root:6,q:'min',
-  tip:'Linha melódica e cantável em Fá sustenido menor — o baixo como segunda voz.',
-  notes:[[0,30],[4,37],[8,40],[12,42],[16,40],[20,37],[24,35],[28,37]]},
- {id:'garota-ipanema',genero:'Samba & Bossa',nivel:1,title:'Garota de Ipanema',artist:'Tom Jobim',bassist:'padrão clássico de bossa',bpm:130,bars:2,root:5,q:'maj7',
-  tip:'O desenho da bossa: tônica e quinta alternando com antecipação, leve como o violão do João.',
+  tip:'O riff do Family Man em Lá maior: Lá–Dó#–Ré–Dó#–Ré–Fá#–Lá–Ré–Mi–Si–Sol#. Fonte: tablatura publicada conferida em 30/12/2026.',
+  notes:[[0,33],[6,37],[8,38],[11,37],[14,38],[16,42],[19,45],[22,38],[24,40],[27,47],[30,44]]},
+ {id:'is-this-love',genero:'Reggae',nivel:1,title:'Is This Love',artist:'Bob Marley',bassist:'Aston “Family Man” Barrett',bpm:122,bars:2,root:6,q:'min',
+  tip:'O loop da música em Fá# menor: F#m–D–A–E/Sol#, com o baixo descendo Lá–Sol#–Fá# pra fechar o ciclo. Andamento original ~122 BPM. Fonte: cifra/partitura publicada conferida em 30/12/2026.',
+  notes:[[0,30],[6,37],[8,38],[14,45],[16,33],[22,40],[24,32],[28,30]]},
+ {id:'garota-ipanema',genero:'Samba & Bossa',nivel:1,title:'Garota de Ipanema',artist:'Tom Jobim',bassist:'padrão clássico de bossa',padrao:true,bpm:130,bars:2,root:5,q:'maj7',
+  tip:'Padrão de bossa no tom original (Fá maior): tônica e quinta alternando com antecipação. Não é transcrição da gravação — é o desenho clássico do estilo.',
   notes:[[0,41],[6,36],[8,41],[14,36],[16,43],[22,38],[24,43],[30,38]]},
- {id:'mas-que-nada',genero:'Samba & Bossa',nivel:2,title:'Mas Que Nada',artist:'Jorge Ben Jor',bassist:'padrão de samba-rock',bpm:128,bars:2,root:5,q:'min7',
-  tip:'Samba-rock em Fá menor: tônica marcada e a subida cromática que empurra o refrão.',
-  notes:[[0,29],[3,29],[6,36],[8,32],[11,34],[14,36],[16,29],[19,29],[22,36],[24,39],[27,38],[30,36]]},
+ {id:'mas-que-nada',genero:'Samba & Bossa',nivel:2,title:'Mas Que Nada',artist:'Jorge Ben Jor',bassist:'padrão de samba-rock',padrao:true,bpm:128,bars:2,root:7,q:'min7',
+  tip:'Padrão de samba-rock no tom do Jorge Ben (Sol menor — a versão do Sergio Mendes é em Fá menor): o baixo marca as fundamentais Gm7–Cm7–F7–Gm7–D7 do refrão. Fonte: cifra publicada conferida em 30/12/2026.',
+  notes:[[0,31],[6,38],[8,36],[14,43],[16,41],[22,36],[24,31],[30,38]]},
  {id:'trooper',genero:'Metal',nivel:2,title:'The Trooper',artist:'Iron Maiden',bassist:'Steve Harris',bpm:162,bars:2,root:4,q:'min',
   tip:'O galope do Harris: semicolcheias em Mi com dois dedos alternando. Comece a 60% da velocidade.',
   notes:[[0,28],[1,28],[2,28],[4,28],[5,28],[6,28],[8,28],[9,28],[10,28],[12,31],[13,31],[14,31],[16,28],[17,28],[18,28],[20,28],[21,28],[22,28],[24,26],[25,26],[26,26],[28,24],[29,24],[30,24]]},
@@ -1565,7 +1565,7 @@ function renderSongs(){
     if(!doGenero.length)return '';
     return `<div class="song-genre">${g}</div>`+doGenero.map(song=>
     `<div class="song-item">
-       <button type="button" class="chip-btn cyan ${activeSong===song.id?'active':''}" data-song="${song.id}"><strong>${activeSong===song.id&&isPlaying?'■ TOCANDO — toque pra parar · ':''}${song.title} · ${song.bpm} BPM</strong><span>${'●'.repeat(song.nivel)}${'○'.repeat(3-song.nivel)} nível ${song.nivel} · ${song.artist} — baixo de ${song.bassist} · ✓ linha conferida</span></button>
+       <button type="button" class="chip-btn cyan ${activeSong===song.id?'active':''}" data-song="${song.id}"><strong>${activeSong===song.id&&isPlaying?'■ TOCANDO — toque pra parar · ':''}${song.title} · ${song.bpm} BPM</strong><span>${'●'.repeat(song.nivel)}${'○'.repeat(3-song.nivel)} nível ${song.nivel} · ${song.artist} — baixo de ${song.bassist} · ${song.padrao?'padrão no tom original':'✓ linha conferida'}</span></button>
        <div class="song-actions">
          <button type="button" class="toggle-pill" data-preview="${song.id}">${previewTocando===song.id?'■ PARAR':'🎧 PREVIEW 30s'}</button>
          <button type="button" class="toggle-pill" data-fav="${song.id}" aria-label="Favoritar ${song.title}" style="flex:0 0 44px">${songFavoritas.has(song.id)?'★':'☆'}</button>
