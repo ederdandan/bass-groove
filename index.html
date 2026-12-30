@@ -297,7 +297,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.1.0</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.1.1</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -636,7 +636,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.1.0</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.1.1</div>
           </div>
         </div>
         <div class="subcard">
@@ -663,7 +663,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.1.0</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.1.1</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -693,7 +693,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='4.1.0';
+const VERSION='4.1.1';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -1563,7 +1563,7 @@ function renderSongs(){
     if(!doGenero.length)return '';
     return `<div class="song-genre">${g}</div>`+doGenero.map(song=>
     `<div class="song-item">
-       <button type="button" class="chip-btn cyan ${activeSong===song.id?'active':''}" data-song="${song.id}"><strong>${song.title} · ${song.bpm} BPM</strong><span>${'●'.repeat(song.nivel)}${'○'.repeat(3-song.nivel)} nível ${song.nivel} · ${song.artist} — baixo de ${song.bassist} · ✓ linha conferida</span></button>
+       <button type="button" class="chip-btn cyan ${activeSong===song.id?'active':''}" data-song="${song.id}"><strong>${activeSong===song.id&&isPlaying?'■ TOCANDO — toque pra parar · ':''}${song.title} · ${song.bpm} BPM</strong><span>${'●'.repeat(song.nivel)}${'○'.repeat(3-song.nivel)} nível ${song.nivel} · ${song.artist} — baixo de ${song.bassist} · ✓ linha conferida</span></button>
        <div class="song-actions">
          <button type="button" class="toggle-pill" data-preview="${song.id}">${previewTocando===song.id?'■ PARAR':'🎧 PREVIEW 30s'}</button>
          <button type="button" class="toggle-pill" data-fav="${song.id}" aria-label="Favoritar ${song.title}" style="flex:0 0 44px">${songFavoritas.has(song.id)?'★':'☆'}</button>
@@ -1585,18 +1585,22 @@ function renderSongs(){
     btn.addEventListener('click',e=>{e.stopPropagation();tocarPreview(btn.dataset.preview);});
   });
   list.querySelectorAll('[data-song]').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      if(activeSong===btn.dataset.song&&isPlaying){stopSequencer();}
+    btn.addEventListener('click',async()=>{
+      const topoAntes=btn.getBoundingClientRect().top;
+      const id=btn.dataset.song;
+      if(activeSong===id&&isPlaying){stopSequencer();}
       else{
-        activeSong=btn.dataset.song;songBar=0;songNoteIdx=0;
+        activeSong=id;songBar=0;songNoteIdx=0;
         const song=getSong();
         state.bpm=song.bpm;state.bpmTouched=true;
         currentBar=0;save();updateHeader();renderGrooves();
         pararPreviewSemRender();
-        startSequencer();
+        await startSequencer();
       }
       renderSongs();renderSongPanel();
       if(state.activeTab==='grooves')switchTab('grooves',false);
+      const novo=document.querySelector(`[data-song="${id}"]`);
+      if(novo)window.scrollBy(0,novo.getBoundingClientRect().top-topoAntes);
     });
   });
 }
@@ -2105,8 +2109,8 @@ function init(){
   $('songNextBtn').addEventListener('click',()=>songStepTo(songNoteIdx+1));
   $('songPreviewBtn').addEventListener('click',()=>{if(activeSong)tocarPreview(activeSong);});
   $('songPlayBtn').addEventListener('click',()=>{
-    if(isPlaying)stopSequencer();else startSequencer();
-    renderSongPanel();
+    if(isPlaying){stopSequencer();renderSongs();renderSongPanel();}
+    else startSequencer().then(()=>{renderSongs();renderSongPanel();});
   });
   $('songTempoMinus').addEventListener('click',()=>{setBpm(state.bpm-5);renderSongPanel();});
   $('songTempoPlus').addEventListener('click',()=>{setBpm(state.bpm+5);renderSongPanel();});
