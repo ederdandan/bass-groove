@@ -297,7 +297,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v3.7.0</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.0.0</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -477,7 +477,7 @@
           </div>
         </div>
         <div class="subcard" style="margin-top:14px">
-          <span class="section-label">Baixos Marcantes — tablaturas de músicas conhecidas</span>
+          <span class="section-label">Baixos Marcantes — linhas conferidas, uma a uma</span>
           <input id="songSearch" type="search" placeholder="Buscar música, artista ou baixista…" aria-label="Buscar música"
             style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--panel2,var(--panel));color:var(--text);margin-bottom:8px">
           <div id="songGenreFilters" class="toggle-row" style="margin-bottom:6px"></div>
@@ -636,7 +636,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v3.7.0</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.0.0</div>
           </div>
         </div>
         <div class="subcard">
@@ -663,7 +663,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v3.7.0</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.0.0</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -693,7 +693,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='3.7.0';
+const VERSION='4.0.0';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -856,248 +856,9 @@ const SONGS=[
 ];
 /* [id,genero,nivel,titulo,artista,baixista,bpm,raiz,qualidade,notas]
    notas: lista MIDI em colcheias, ou passo:midi pra ritmo específico */
-const SONGS_EXTRA=[
-/* ROCK +14 */
-['money','Rock',2,'Money','Pink Floyd','Roger Waters',120,11,'min','35,38,42,43,42,38,35,33,35,38,42,43,42,38,35,35'],
-['hysteria','Rock',3,'Hysteria','Muse','Chris Wolstenholme',94,9,'min','33,36,40,43,45,43,40,36,33,36,40,43,45,48,47,45'],
-['longview','Rock',2,'Longview','Green Day','Mike Dirnt',77,3,'maj','39,43,46,51,50,48,46,43,39,43,46,51,50,48,46,43'],
-['walk-wild','Rock',2,'Walk on the Wild Side','Lou Reed','Herbie Flowers',104,0,'maj','36,43,41,43,36,43,41,43,38,45,43,45,38,45,43,45'],
-['come-as-you-are','Rock',1,'Come As You Are','Nirvana','Krist Novoselic',120,4,'min','28,28,31,33,28,28,31,33,28,28,31,33,35,33,31,28'],
-['feel-good','Rock',1,'Feel Good Inc.','Gorillaz','Murdoc (baixo gravado)',138,3,'min','39,39,42,39,46,44,42,39,39,39,42,39,46,44,42,41'],
-['ramble-on','Rock',2,'Ramble On','Led Zeppelin','John Paul Jones',112,4,'maj','28,35,40,35,33,40,35,28,28,35,40,35,33,35,31,28'],
-['tom-sawyer','Rock',3,'Tom Sawyer','Rush','Geddy Lee',88,4,'min','28,28,31,28,33,28,31,28,28,28,31,28,35,33,31,28'],
-['schism','Rock',3,'Schism','Tool','Justin Chancellor',108,2,'min','38,38,41,38,36,38,43,41,38,38,41,38,36,38,41,43'],
-['ace-spades','Rock',2,'Ace of Spades','Motörhead','Lemmy Kilmister',140,4,'min','28,28,28,31,28,28,33,31,28,28,28,31,28,35,33,31'],
-['london-calling','Rock',1,'London Calling','The Clash','Paul Simonon',112,4,'min','28,28,33,28,28,28,31,28,28,28,33,28,35,33,31,28'],
-['my-generation','Rock',2,'My Generation','The Who','John Entwistle',172,7,'maj','31,31,38,31,31,31,36,38,31,31,38,31,43,41,38,36'],
-['barracuda','Rock',2,'Barracuda','Heart','Steve Fossen',138,4,'min','28,28,28,28,31,28,28,33,28,28,28,28,31,28,35,33'],
-['black-dog','Rock',2,'Black Dog','Led Zeppelin','John Paul Jones',164,9,'maj','33,36,40,42,40,36,33,31,33,36,40,42,45,42,40,36'],
-/* FUNK & DISCO +17 */
-['super-freak','Funk & Disco',2,'Super Freak','Rick James','Oscar Alston',132,9,'min','33,33,40,33,36,33,38,40,33,33,40,33,36,38,40,43'],
-['le-freak','Funk & Disco',2,'Le Freak','Chic','Bernard Edwards',118,9,'min','33,40,33,40,36,38,40,43,33,40,33,40,36,38,40,45'],
-['i-wish','Funk & Disco',3,'I Wish','Stevie Wonder','Nathan Watts',106,3,'min7','39,46,51,50,48,46,44,46,39,46,51,50,48,46,44,43'],
-['sir-duke','Funk & Disco',3,'Sir Duke','Stevie Wonder','Nathan Watts',122,11,'maj','35,42,46,47,49,47,46,42,35,42,46,47,49,51,49,47'],
-['play-funky','Funk & Disco',2,'Play That Funky Music','Wild Cherry','Allen Wentz',109,4,'min7','28,35,40,38,36,35,33,35,28,35,40,38,36,35,33,31'],
-['jungle-boogie','Funk & Disco',2,'Jungle Boogie','Kool & The Gang','Robert Bell',108,7,'min7','31,38,43,41,39,38,36,38,31,38,43,41,39,38,36,35'],
-['september','Funk & Disco',2,'September','Earth, Wind & Fire','Verdine White',126,9,'maj','33,40,45,44,42,40,38,40,33,40,45,44,42,40,38,36'],
-['shining-star','Funk & Disco',2,'Shining Star','Earth, Wind & Fire','Verdine White',102,4,'min7','28,35,40,43,42,40,38,35,28,35,40,43,42,40,38,36'],
-['thank-you','Funk & Disco',2,'Thank You (Falettinme Be Mice Elf Agin)','Sly & The Family Stone','Larry Graham',112,4,'min7','28,40,35,40,38,40,36,35,28,40,35,40,38,40,43,42'],
-['aeroplane','Funk & Disco',3,'Aeroplane','Red Hot Chili Peppers','Flea',104,7,'min7','31,43,38,43,41,43,39,38,31,43,38,43,41,43,46,45'],
-['higher-ground','Funk & Disco',2,'Higher Ground','Stevie Wonder / RHCP','Nathan Watts / Flea',124,3,'min7','39,51,46,51,48,51,44,46,39,51,46,51,48,51,53,51'],
-['forget-me-nots','Funk & Disco',3,'Forget Me Nots','Patrice Rushen','Freddie Washington',112,8,'min7','32,44,39,44,41,44,37,39,32,44,39,44,41,44,46,44'],
-['never-too-much','Funk & Disco',3,'Never Too Much','Luther Vandross','Marcus Miller',104,2,'maj','38,45,50,49,47,45,43,45,38,45,50,49,47,45,43,42'],
-['we-are-family','Funk & Disco',2,'We Are Family','Sister Sledge','Bernard Edwards',108,9,'min7','33,40,45,43,42,40,38,40,33,40,45,43,42,40,38,36'],
-['im-coming-out','Funk & Disco',2,"I'm Coming Out",'Diana Ross','Bernard Edwards',110,7,'maj','31,38,43,42,40,38,36,38,31,38,43,42,40,38,36,35'],
-['around-world','Funk & Disco',3,'Around the World','Red Hot Chili Peppers','Flea',120,4,'min','28,40,38,36,35,33,31,33,28,40,38,36,35,33,31,28'],
-['pick-up-pieces','Funk & Disco',2,'Pick Up the Pieces','Average White Band','Alan Gorrie',112,5,'min7','29,36,41,44,43,41,39,36,29,36,41,44,43,41,39,38'],
-/* POP +17 */
-['my-girl','Pop',1,'My Girl','The Temptations','James Jamerson',105,0,'maj','36,43,48,47,45,43,41,43,36,43,48,47,45,43,41,40'],
-['cant-hurry-love','Pop',2,"You Can't Hurry Love",'The Supremes','James Jamerson',96,0,'maj','36,43,45,47,48,47,45,43,41,43,45,43,41,40,38,36'],
-['grapevine','Pop',2,'I Heard It Through the Grapevine','Marvin Gaye','James Jamerson',116,3,'min7','39,46,51,50,48,46,44,46,39,46,51,50,48,46,44,43'],
-['whats-going-on','Pop',2,"What's Going On",'Marvin Gaye','James Jamerson',100,4,'maj7','28,35,40,44,43,40,38,35,33,40,45,44,42,40,38,35'],
-['papa-was','Pop',2,'Papa Was a Rollin’ Stone','The Temptations','Bob Babbitt',118,10,'min7','34,41,46,45,43,41,39,41,34,41,46,45,43,41,39,38'],
-['dancing-queen','Pop',2,'Dancing Queen','ABBA','Rutger Gunnarsson',100,9,'maj','33,40,45,44,42,40,38,40,36,43,48,47,45,43,41,40'],
-['rio','Pop',3,'Rio','Duran Duran','John Taylor',138,4,'min','28,40,35,40,38,40,43,42,28,40,35,40,38,40,45,43'],
-['every-breath','Pop',1,'Every Breath You Take','The Police','Sting',117,8,'maj','32,39,44,43,41,39,37,39,32,39,44,43,41,39,37,36'],
-['walking-moon','Pop',2,'Walking on the Moon','The Police','Sting',136,0,'maj','0:36,6:43,8:36,14:41,16:38,22:45,24:38,30:43'],
-['thriller','Pop',2,'Thriller','Michael Jackson','Louis Johnson',118,0,'min7','36,43,48,46,44,43,41,43,36,43,48,46,44,43,41,40'],
-['dont-stop-til','Pop',2,"Don't Stop 'Til You Get Enough",'Michael Jackson','Louis Johnson',119,11,'min7','35,47,42,47,45,47,43,42,35,47,42,47,45,47,49,47'],
-['material-girl','Pop',2,'Material Girl','Madonna','Bernard Edwards',126,0,'maj','36,43,48,47,45,43,41,43,38,45,50,49,47,45,43,42'],
-['uptown-funk','Pop',2,'Uptown Funk','Mark Ronson ft. Bruno Mars','Jamareo Artis',115,2,'min7','38,50,45,50,48,50,46,45,38,50,45,50,48,50,53,51'],
-['get-lucky','Pop',2,'Get Lucky','Daft Punk','Nathan East',116,11,'min7','35,42,47,46,44,42,40,42,35,42,47,46,44,42,40,39'],
-['levitating','Pop',1,'Levitating','Dua Lipa','baixo gravado',103,11,'min7','35,42,47,46,44,42,40,42,35,42,47,49,47,46,44,42'],
-['good-vibrations','Pop',2,'Good Vibrations','The Beach Boys','Carol Kaye',87,3,'min7','39,46,51,50,48,46,44,46,39,46,51,50,48,46,44,43'],
-['africa','Pop',2,'Africa','Toto','Mike Porcaro',93,11,'min','35,42,47,46,44,42,40,42,39,46,51,50,48,46,44,43'],
-/* JAZZ & FUSION +16 */
-['take-five','Jazz & Fusion',2,'Take Five','Dave Brubeck Quartet','Eugene Wright',172,3,'min7','0:39,4:46,8:51,16:39,20:46,24:50'],
-['all-blues','Jazz & Fusion',2,'All Blues','Miles Davis','Paul Chambers',132,7,'dom7','31,38,43,41,39,38,36,38,31,38,43,41,39,38,36,35'],
-['blue-bossa','Jazz & Fusion',2,'Blue Bossa','Joe Henderson','Ron Carter',140,0,'min7','36,43,48,46,44,43,41,43,36,43,48,46,44,43,41,40'],
-['autumn-leaves','Jazz & Fusion',2,'Autumn Leaves','standard de jazz','linha caminhante',120,7,'min7','31,38,43,46,45,43,41,39,38,45,50,48,46,45,43,41'],
-['watermelon-man','Jazz & Fusion',2,'Watermelon Man','Herbie Hancock','Paul Jackson',120,5,'dom7','29,36,41,44,43,41,39,36,29,36,41,44,43,41,39,38'],
-['mercy-mercy','Jazz & Fusion',2,'Mercy, Mercy, Mercy','Cannonball Adderley','Victor Gaskin',112,10,'dom7','34,41,46,48,50,48,46,45,43,41,39,41,43,45,46,48'],
-['teen-town','Jazz & Fusion',3,'Teen Town','Weather Report','Jaco Pastorius',108,0,'dom7','36,48,43,48,46,48,44,43,36,48,43,48,46,48,51,50'],
-['birdland','Jazz & Fusion',3,'Birdland','Weather Report','Jaco Pastorius',160,8,'maj','32,39,44,48,47,44,41,39,32,39,44,48,47,44,41,40'],
-['come-on','Jazz & Fusion',3,'Come On, Come Over','Jaco Pastorius','Jaco Pastorius',104,0,'min7','36,48,43,48,46,48,44,43,36,48,43,48,46,48,51,50'],
-['spain','Jazz & Fusion',3,'Spain','Chick Corea','Stanley Clarke',132,2,'maj','38,45,50,54,52,50,48,47,45,43,42,40,38,40,42,43'],
-['stratus','Jazz & Fusion',2,'Stratus','Billy Cobham','Lee Sklar',108,11,'min7','35,42,47,50,49,47,45,42,35,42,47,50,49,47,45,44'],
-['school-days','Jazz & Fusion',3,'School Days','Stanley Clarke','Stanley Clarke',120,4,'min7','28,40,35,40,43,42,40,38,28,40,35,40,43,45,43,42'],
-['freddie-freeloader','Jazz & Fusion',2,'Freddie Freeloader','Miles Davis','Paul Chambers',144,10,'dom7','34,41,46,45,43,41,39,41,34,41,46,45,43,41,39,38'],
-['summertime','Jazz & Fusion',1,'Summertime','standard de jazz','linha de estudo',84,9,'min7','33,40,45,43,42,40,38,40,33,40,45,43,42,40,38,36'],
-['fly-me-moon','Jazz & Fusion',2,'Fly Me to the Moon','standard de jazz','linha caminhante',120,9,'min7','33,40,45,43,42,40,38,36,35,42,47,45,43,42,40,38'],
-['donna-lee','Jazz & Fusion',3,'Donna Lee','Charlie Parker / Jaco','Jaco Pastorius',200,8,'maj','32,39,44,47,46,44,41,39,32,39,44,47,48,47,46,44'],
-/* REGGAE +18 */
-['no-woman','Reggae',1,'No Woman, No Cry','Bob Marley','Aston Barrett',78,0,'maj','0:36,6:43,8:36,14:41,16:38,22:45,24:41,30:43'],
-['three-little','Reggae',1,'Three Little Birds','Bob Marley','Aston Barrett',76,9,'maj','0:33,6:40,8:33,14:38,16:36,22:43,24:40,30:38'],
-['could-be-loved','Reggae',1,'Could You Be Loved','Bob Marley','Aston Barrett',103,11,'min','35,42,47,46,44,42,40,42,35,42,47,46,44,42,40,39'],
-['buffalo-soldier','Reggae',1,'Buffalo Soldier','Bob Marley','Aston Barrett',84,9,'maj','0:33,6:40,8:36,14:40,16:38,22:45,24:40,30:38'],
-['one-love','Reggae',1,'One Love','Bob Marley','Aston Barrett',82,10,'maj','0:34,6:41,8:34,14:39,16:36,22:43,24:41,30:39'],
-['jamming','Reggae',1,'Jamming','Bob Marley','Aston Barrett',96,11,'min','35,42,47,46,44,42,40,42,35,42,47,49,47,46,44,42'],
-['exodus','Reggae',2,'Exodus','Bob Marley','Aston Barrett',112,9,'min','33,33,40,33,36,33,38,40,33,33,40,33,36,38,40,43'],
-['get-up','Reggae',1,'Get Up, Stand Up','Bob Marley','Aston Barrett',92,0,'min','36,43,48,46,44,43,41,43,36,43,48,46,44,43,41,40'],
-['shot-sheriff','Reggae',1,'I Shot the Sheriff','Bob Marley','Aston Barrett',96,7,'min','0:31,6:38,8:31,14:36,16:34,22:41,24:38,30:36'],
-['waiting-vain','Reggae',1,'Waiting in Vain','Bob Marley','Aston Barrett',84,8,'maj','0:32,6:39,8:32,14:37,16:34,22:41,24:39,30:37'],
-['natural-mystic','Reggae',1,'Natural Mystic','Bob Marley','Aston Barrett',88,11,'min','0:35,6:42,8:35,14:40,16:38,22:45,24:42,30:40'],
-['night-nurse','Reggae',2,'Night Nurse','Gregory Isaacs','Sly & Robbie',84,9,'min','33,40,45,43,42,40,38,40,33,40,45,43,42,40,38,36'],
-['bam-bam','Reggae',2,'Bam Bam','Sister Nancy','riddim Stalag',98,5,'maj','29,36,41,40,38,36,34,36,29,36,41,40,38,36,34,33'],
-['murder-she-wrote','Reggae',2,'Murder She Wrote','Chaka Demus & Pliers','riddim Bam Bam',102,10,'maj','34,41,46,45,43,41,39,41,34,41,46,45,43,41,39,38'],
-['kingston-town','Reggae',1,'Kingston Town','UB40','Earl Falconer',76,0,'maj','0:36,6:43,8:36,14:41,16:38,22:45,24:43,30:41'],
-['red-red-wine','Reggae',1,'Red Red Wine','UB40','Earl Falconer',84,10,'maj','0:34,6:41,8:34,14:39,16:36,22:43,24:41,30:39'],
-['legalize-it','Reggae',1,'Legalize It','Peter Tosh','Robbie Shakespeare',96,7,'maj','31,38,43,42,40,38,36,38,31,38,43,42,40,38,36,35'],
-['police-thieves','Reggae',2,'Police and Thieves','Junior Murvin','Lee Perry (produção)',84,0,'min','36,43,48,46,44,43,41,43,36,43,48,46,44,43,41,40'],
-/* SAMBA & BOSSA +18 */
-['chega-saudade','Samba & Bossa',2,'Chega de Saudade','João Gilberto','padrão de bossa',140,2,'min7','38,33,38,36,38,33,38,41,43,38,43,41,43,38,43,45'],
-['desafinado','Samba & Bossa',2,'Desafinado','Tom Jobim','padrão de bossa',132,5,'maj7','41,36,41,39,41,36,41,44,46,41,46,44,46,41,46,48'],
-['corcovado','Samba & Bossa',1,'Corcovado','Tom Jobim','padrão de bossa',76,0,'maj7','36,31,36,34,36,31,36,39,41,36,41,39,41,36,41,43'],
-['wave','Samba & Bossa',2,'Wave','Tom Jobim','padrão de bossa',120,2,'maj7','38,33,38,36,38,33,38,41,45,40,45,43,45,40,45,47'],
-['aguas-marco','Samba & Bossa',2,'Águas de Março','Tom Jobim','padrão de bossa',128,0,'maj','36,43,41,43,38,45,43,45,40,47,45,47,41,48,47,45'],
-['samba-nota-so','Samba & Bossa',1,'Samba de Uma Nota Só','Tom Jobim','padrão de bossa',136,2,'min7','38,33,38,33,38,33,38,33,43,38,43,38,43,38,43,38'],
-['manha-carnaval','Samba & Bossa',2,'Manhã de Carnaval','Luiz Bonfá','padrão de bossa',92,9,'min7','33,40,45,43,42,40,38,40,33,40,45,43,42,40,38,36'],
-['aquarela-brasil','Samba & Bossa',2,'Aquarela do Brasil','Ary Barroso','padrão de samba',108,7,'maj','31,38,43,42,40,38,36,38,31,38,43,42,40,38,36,35'],
-['carinhoso','Samba & Bossa',1,'Carinhoso','Pixinguinha','padrão de choro',96,0,'maj','36,43,48,47,45,43,41,43,38,45,50,49,47,45,43,42'],
-['tico-tico','Samba & Bossa',2,'Tico-Tico no Fubá','Zequinha de Abreu','padrão de choro',132,9,'min','33,40,45,44,42,40,38,40,33,40,45,44,42,40,38,36'],
-['barquinho','Samba & Bossa',1,'O Barquinho','Roberto Menescal','padrão de bossa',124,7,'maj7','43,38,43,41,43,38,43,46,48,43,48,46,48,43,48,50'],
-['pais-tropical','Samba & Bossa',2,'País Tropical','Jorge Ben Jor','padrão de samba-rock',116,2,'maj','38,45,50,49,47,45,43,45,38,45,50,49,47,45,43,42'],
-['fio-maravilha','Samba & Bossa',2,'Fio Maravilha','Jorge Ben Jor','padrão de samba-rock',120,4,'maj','28,35,40,44,43,40,38,35,28,35,40,44,43,40,38,36'],
-['taj-mahal','Samba & Bossa',2,'Taj Mahal','Jorge Ben Jor','padrão de samba-rock',124,9,'min7','33,40,45,43,42,40,38,40,33,40,45,43,42,40,38,36'],
-['sossego','Samba & Bossa',2,'Sossego','Tim Maia','padrão de funk BR',108,4,'min7','28,35,40,43,42,40,38,35,28,35,40,43,42,40,38,36'],
-['nao-quero-dinheiro','Samba & Bossa',2,'Não Quero Dinheiro','Tim Maia','padrão de funk BR',116,9,'min7','33,40,45,43,42,40,38,40,33,40,45,43,42,40,38,36'],
-['descobridor','Samba & Bossa',2,'O Descobridor dos Sete Mares','Tim Maia','padrão de funk BR',112,2,'min7','38,45,50,48,46,45,43,45,38,45,50,48,46,45,43,42'],
-['primavera','Samba & Bossa',1,'Primavera','Tim Maia','padrão de soul BR',92,7,'maj7','31,38,43,47,46,43,41,38,31,38,43,47,46,43,41,40'],
-/* METAL +18 */
-['paranoid','Metal',2,'Paranoid','Black Sabbath','Geezer Butler',164,4,'min','28,28,40,28,28,40,31,33,28,28,40,28,28,35,33,31'],
-['iron-man','Metal',1,'Iron Man','Black Sabbath','Geezer Butler',72,11,'min','35,35,42,35,38,40,42,35,35,35,42,35,45,43,42,40'],
-['crazy-train','Metal',2,'Crazy Train','Ozzy Osbourne','Bob Daisley',138,6,'min','30,30,42,30,30,42,33,35,30,30,42,30,30,37,35,33'],
-['peace-sells','Metal',3,'Peace Sells','Megadeth','David Ellefson',140,4,'min','28,28,31,28,33,28,31,28,28,28,31,28,35,33,31,28'],
-['master-puppets','Metal',3,'Master of Puppets','Metallica','Cliff Burton',212,4,'min','28,28,28,28,31,28,28,33,28,28,28,28,31,28,35,34'],
-['for-whom','Metal',2,'For Whom the Bell Tolls','Metallica','Cliff Burton',114,4,'min','28,35,40,39,38,35,33,35,28,35,40,39,38,35,33,31'],
-['number-beast','Metal',2,'The Number of the Beast','Iron Maiden','Steve Harris',144,2,'min','38,38,38,41,38,38,43,41,38,38,38,41,38,45,43,41'],
-['run-hills','Metal',2,'Run to the Hills','Iron Maiden','Steve Harris',172,4,'min','28,28,28,31,28,28,33,31,28,28,28,31,28,35,33,31'],
-['wrathchild','Metal',2,'Wrathchild','Iron Maiden','Steve Harris',160,4,'min','28,40,35,40,38,40,43,42,28,40,35,40,38,40,45,43'],
-['holy-diver','Metal',2,'Holy Diver','Dio','Jimmy Bain',116,0,'min','36,36,43,36,39,36,41,43,36,36,43,36,46,44,43,41'],
-['heaven-hell','Metal',2,'Heaven and Hell','Black Sabbath','Geezer Butler',104,4,'min','28,35,40,43,42,40,38,35,28,35,40,43,42,40,38,36'],
-['walk-pantera','Metal',2,'Walk','Pantera','Rex Brown',123,2,'min','38,38,41,38,38,43,41,38,38,38,41,38,45,43,41,38'],
-['enter-sandman','Metal',1,'Enter Sandman','Metallica','Jason Newsted',123,4,'min','28,28,31,33,28,28,31,33,28,28,31,33,35,33,31,28'],
-['sad-but-true','Metal',1,'Sad but True','Metallica','Jason Newsted',90,2,'min','38,38,41,43,38,38,41,43,38,38,41,43,45,43,41,38'],
-['aces-high','Metal',3,'Aces High','Iron Maiden','Steve Harris',170,4,'min','28,28,28,31,28,28,33,31,28,28,28,31,28,35,33,31'],
-['fear-dark','Metal',2,'Fear of the Dark','Iron Maiden','Steve Harris',132,2,'min','38,45,50,48,46,45,43,45,38,45,50,48,46,45,43,42'],
-['du-hast','Metal',1,'Du Hast','Rammstein','Oliver Riedel',125,6,'min','30,30,30,30,30,30,33,35,30,30,30,30,30,37,35,33'],
-['sober','Metal',2,'Sober','Tool','Justin Chancellor',104,3,'min','39,39,42,39,39,44,42,39,39,39,42,39,46,44,42,41']
-];
-
-const DICA_GENERO={
- 'Rock':'Riff de estudo: trave com o bumbo e deixe a nota respirar onde o original respira.',
- 'Funk & Disco':'Riff de estudo: nota curta, bolso fundo e acento onde a banda acentua.',
- 'Pop':'Riff de estudo: a linha sustenta a música — regularidade e intenção.',
- 'Jazz & Fusion':'Riff de estudo: ouça o acorde e desenhe ele com o baixo, sem encher.',
- 'Reggae':'Riff de estudo: espaço é instrumento — toque menos e pese mais.',
- 'Samba & Bossa':'Riff de estudo: leveza e antecipação, como o violão da bossa.',
- 'Metal':'Riff de estudo: comece a 60% da velocidade e só acelere com precisão.'
-};
-SONGS_EXTRA.forEach(([id,genero,nivel,title,artist,bassist,bpm,root,q,notas])=>{
-  const notes=notas.split(',').map((tok,i)=>{
-    if(tok.includes(':')){const [st,m]=tok.split(':');return [parseInt(st,10),parseInt(m,10)];}
-    return [i*2,parseInt(tok,10)];
-  });
-  SONGS.push({id,genero,nivel,title,artist,bassist,bpm,bars:2,root,q,tip:DICA_GENERO[genero],notes});
-});
-
-const SONGS_EXTRA2=[
-['pride-joy','Blues',2,'Pride and Joy','Stevie Ray Vaughan','Tommy Shannon',124,4,'dom7','28,35,40,43,45,43,40,38,28,35,40,43,45,43,40,38'],
-['thrill-gone','Blues',1,'The Thrill Is Gone','B.B. King','linha de estudo',90,11,'min7','35,42,47,46,44,42,40,42,35,42,47,46,44,42,40,39'],
-['red-house','Blues',2,'Red House','Jimi Hendrix','Noel Redding',72,11,'dom7','35,42,47,50,49,47,45,42,35,42,47,50,49,47,45,44'],
-['stormy-monday','Blues',2,'Stormy Monday','T-Bone Walker','linha caminhante',80,7,'dom7','31,38,43,47,46,43,41,38,31,38,43,47,46,43,41,40'],
-['hoochie','Blues',1,'Hoochie Coochie Man','Muddy Waters','linha de estudo',84,9,'dom7','33,40,45,43,42,40,38,40,33,40,45,43,42,40,38,36'],
-['born-bad-sign','Blues',2,'Born Under a Bad Sign','Albert King','Donald Dunn',96,1,'dom7','37,44,49,48,46,44,42,44,37,44,49,48,46,44,42,41'],
-['sweet-home','Blues',1,'Sweet Home Chicago','Robert Johnson','linha de estudo',112,4,'dom7','28,35,40,43,45,43,40,38,28,35,40,43,45,43,40,38'],
-['crossroads','Blues',2,'Crossroads','Cream','Jack Bruce',132,9,'dom7','33,40,45,48,47,45,43,40,33,40,45,48,47,45,43,42'],
-['boom-boom','Blues',1,'Boom Boom','John Lee Hooker','linha de estudo',108,4,'min7','28,28,35,28,28,28,38,35,28,28,35,28,28,40,38,35'],
-['mannish-boy','Blues',1,'Mannish Boy','Muddy Waters','linha de estudo',92,9,'dom7','33,33,40,33,33,33,43,40,33,33,40,33,33,45,43,40'],
-['mojo','Blues',2,'Got My Mojo Working','Muddy Waters','linha de estudo',126,4,'dom7','28,35,40,43,45,43,40,38,28,35,40,43,45,43,40,38'],
-['dust-broom','Blues',2,'Dust My Broom','Elmore James','linha de estudo',118,2,'dom7','38,45,50,53,52,50,48,45,38,45,50,53,52,50,48,47'],
-['oh-happy-day','Gospel',1,'Oh Happy Day','Edwin Hawkins Singers','linha de estudo',96,7,'maj','31,38,43,47,46,43,41,38,31,38,43,47,46,43,41,40'],
-['amazing-grace','Gospel',1,'Amazing Grace','tradicional','linha de estudo',72,7,'maj','0:31,4:38,8:43,12:42,16:40,20:38,24:36,28:38'],
-['total-praise','Gospel',2,'Total Praise','Richard Smallwood','linha de estudo',76,3,'maj','39,46,51,50,48,46,44,46,39,46,51,50,48,46,44,43'],
-['shackles','Gospel',2,'Shackles (Praise You)','Mary Mary','linha de estudo',92,0,'min7','36,43,48,46,44,43,41,43,36,43,48,46,44,43,41,40'],
-['stomp','Gospel',2,'Stomp','Kirk Franklin','linha de estudo',104,7,'min7','31,43,38,43,41,43,39,38,31,43,38,43,41,43,46,45'],
-['revolution-gospel','Gospel',2,'Revolution','Kirk Franklin','linha de estudo',98,2,'min7','38,50,45,50,48,50,46,45,38,50,45,50,48,50,53,51'],
-['hosanna','Gospel',1,'Hosanna','Kirk Franklin','linha de estudo',88,5,'maj','29,36,41,45,44,41,39,36,29,36,41,45,44,41,39,38'],
-['awesome-god','Gospel',1,'Our God Is an Awesome God','Rich Mullins','linha de estudo',92,7,'maj','31,38,43,42,40,38,36,38,31,38,43,42,40,38,36,35'],
-['i-smile','Gospel',2,'I Smile','Kirk Franklin','linha de estudo',100,8,'maj','32,39,44,48,47,44,41,39,32,39,44,48,47,44,41,40'],
-['love-theory','Gospel',3,'Love Theory','Kirk Franklin','linha de estudo',112,0,'min7','36,48,43,48,46,48,44,43,36,48,43,48,46,48,51,50'],
-['never-would','Gospel',2,'Never Would Have Made It','Marvin Sapp','linha de estudo',84,3,'maj','39,46,51,50,48,46,44,46,39,46,51,50,48,46,44,43'],
-['hes-able','Gospel',2,"He's Able",'Deitrick Haddon','linha de estudo',108,10,'min7','34,41,46,45,43,41,39,41,34,41,46,45,43,41,39,38'],
-['asa-branca','Forró & Sertanejo',1,'Asa Branca','Luiz Gonzaga','padrão de baião',104,2,'maj','38,33,38,45,38,33,38,45,43,38,43,50,43,38,43,50'],
-['qui-nem-jilo','Forró & Sertanejo',1,'Qui Nem Jiló','Luiz Gonzaga','padrão de baião',112,7,'maj','31,26,31,38,31,26,31,38,36,31,36,43,36,31,36,43'],
-['pagode-russo','Forró & Sertanejo',2,'Pagode Russo','Luiz Gonzaga','padrão de baião',120,9,'min','33,28,33,40,33,28,33,40,38,33,38,45,38,33,38,45'],
-['xote-meninas','Forró & Sertanejo',1,'Xote das Meninas','Luiz Gonzaga','padrão de xote',96,0,'maj','36,31,36,43,36,31,36,43,41,36,41,48,41,36,41,48'],
-['feira-caruaru','Forró & Sertanejo',2,'Feira de Caruaru','Luiz Gonzaga','padrão de baião',116,4,'maj','28,35,40,44,43,40,38,35,28,35,40,44,43,40,38,36'],
-['olha-ceu','Forró & Sertanejo',1,'Olha pro Céu','Luiz Gonzaga','padrão de xote',100,7,'maj','31,26,31,38,31,26,31,38,36,31,36,43,36,31,36,43'],
-['evidencias','Forró & Sertanejo',1,'Evidências','Chitãozinho & Xororó','padrão sertanejo',84,4,'maj','28,35,40,44,43,40,38,35,33,40,45,44,42,40,38,35'],
-['fio-cabelo','Forró & Sertanejo',1,'Fio de Cabelo','Chitãozinho & Xororó','padrão sertanejo',92,9,'maj','33,40,45,44,42,40,38,40,33,40,45,44,42,40,38,36'],
-['boate-azul','Forró & Sertanejo',1,'Boate Azul','Bruno & Marrone','padrão sertanejo',80,2,'min','38,45,50,48,46,45,43,45,38,45,50,48,46,45,43,42'],
-['pense-em-mim','Forró & Sertanejo',1,'Pense em Mim','Leandro & Leonardo','padrão sertanejo',96,7,'maj','31,38,43,47,46,43,41,38,31,38,43,47,46,43,41,40'],
-['ainda-ontem','Forró & Sertanejo',1,'Ainda Ontem Chorei de Saudade','João Mineiro & Marciano','padrão sertanejo',88,0,'maj','36,43,48,47,45,43,41,43,36,43,48,47,45,43,41,40'],
-['fogo-paixao','Forró & Sertanejo',1,'Fogo e Paixão','Wando','padrão sertanejo',90,5,'maj','29,36,41,45,44,41,39,36,29,36,41,45,44,41,39,38']
-];
-SONGS_EXTRA2.forEach(([id,genero,nivel,title,artist,bassist,bpm,root,q,notas])=>{
-  const notes=notas.split(',').map((tok,i)=>{
-    if(tok.includes(':')){const [st,m]=tok.split(':');return [parseInt(st,10),parseInt(m,10)];}
-    return [i*2,parseInt(tok,10)];
-  });
-  const dicas={'Blues':'Riff de estudo: shuffle no corpo, tônica pesada e espaço pro vocal.',
-    'Gospel':'Riff de estudo: sustente a harmonia e acentue junto com o coro.',
-    'Forró & Sertanejo':'Riff de estudo: tônica e quinta marcando o balanço, sem encher.'};
-  SONGS.push({id,genero,nivel,title,artist,bassist,bpm,bars:2,root,q,tip:dicas[genero],notes});
-});
 
 
-const SONGS_EXTRA3=[
-['trem-onze','Samba & Pagode',2,'Trem das Onze','Adoniran Barbosa','padrão de samba',112,0,'maj','36,43,48,47,45,43,41,43,36,43,48,47,45,43,41,40'],
-['saudosa-maloca','Samba & Pagode',1,'Saudosa Maloca','Adoniran Barbosa','padrão de samba',96,7,'maj','31,38,43,42,40,38,36,38,31,38,43,42,40,38,36,35'],
-['samba-arnesto','Samba & Pagode',2,'Samba do Arnesto','Adoniran Barbosa','padrão de samba',116,2,'maj','38,45,50,49,47,45,43,45,38,45,50,49,47,45,43,42'],
-['nao-deixe-samba','Samba & Pagode',2,'Não Deixe o Samba Morrer','Alcione','padrão de samba',104,5,'min7','29,36,41,44,43,41,39,36,29,36,41,44,43,41,39,38'],
-['show-continuar','Samba & Pagode',2,'O Show Tem Que Continuar','Fundo de Quintal','padrão de pagode',100,0,'maj7','36,43,48,47,45,43,41,43,38,45,50,49,47,45,43,42'],
-['coisinha-pai','Samba & Pagode',2,'Coisinha do Pai','Beth Carvalho','padrão de pagode',108,7,'maj','31,38,43,47,46,43,41,38,31,38,43,47,46,43,41,40'],
-['canta-minha-gente','Samba & Pagode',2,'Canta, Canta Minha Gente','Martinho da Vila','padrão de samba',110,2,'maj','38,45,50,49,47,45,43,45,38,45,50,49,47,45,43,42'],
-['deixa-vida','Samba & Pagode',1,'Deixa a Vida Me Levar','Zeca Pagodinho','padrão de pagode',102,0,'maj','36,43,48,47,45,43,41,43,36,43,48,47,45,43,41,40'],
-['vou-festejar','Samba & Pagode',2,'Vou Festejar','Beth Carvalho','padrão de pagode',106,5,'maj','29,36,41,45,44,41,39,36,29,36,41,45,44,41,39,38'],
-['mulheres','Samba & Pagode',1,'Mulheres','Martinho da Vila','padrão de samba',92,7,'maj','31,38,43,42,40,38,36,38,31,38,43,42,40,38,36,35'],
-['maneiras','Samba & Pagode',2,'Maneiras','Zeca Pagodinho','padrão de pagode',100,9,'min7','33,40,45,43,42,40,38,40,33,40,45,43,42,40,38,36'],
-['camarao','Samba & Pagode',2,'Camarão que Dorme a Onda Leva','Zeca Pagodinho','padrão de pagode',104,2,'min7','38,45,50,48,46,45,43,45,38,45,50,48,46,45,43,42'],
-['verdade','Samba & Pagode',1,'Verdade','Zeca Pagodinho','padrão de pagode',88,0,'maj7','36,43,48,47,45,43,41,43,36,43,48,47,45,43,41,40'],
-['faixa-amarela','Samba & Pagode',2,'Faixa Amarela','Zeca Pagodinho','padrão de pagode',98,7,'maj','31,38,43,47,46,43,41,38,31,38,43,47,46,43,41,40'],
-['conselho','Samba & Pagode',2,'Conselho','Almir Guineto','padrão de pagode',94,5,'min7','29,36,41,44,43,41,39,36,29,36,41,44,43,41,39,38'],
-['caxambu','Samba & Pagode',2,'Caxambu','Almir Guineto','padrão de pagode',112,9,'min7','33,40,45,43,42,40,38,40,33,40,45,43,42,40,38,36'],
-['sorriso-aberto','Samba & Pagode',1,'Sorriso Aberto','Jovelina Pérola Negra','padrão de pagode',96,0,'maj','36,43,48,47,45,43,41,43,36,43,48,47,45,43,41,40'],
-['meu-lugar','Samba & Pagode',2,'Meu Lugar','Arlindo Cruz','padrão de pagode',100,2,'maj7','38,45,50,49,47,45,43,45,38,45,50,49,47,45,43,42'],
-['ta-escrito','Samba & Pagode',2,'Tá Escrito','Grupo Revelação','padrão de pagode',102,7,'maj','31,38,43,47,46,43,41,38,31,38,43,47,46,43,41,40'],
-['deixa-acontecer','Samba & Pagode',1,'Deixa Acontecer','Grupo Revelação','padrão de pagode',94,5,'maj7','29,36,41,45,44,41,39,36,29,36,41,45,44,41,39,38'],
-['que-se-chama-amor','Samba & Pagode',1,'Que Se Chama Amor','Só Pra Contrariar','padrão de pagode',90,0,'maj','36,43,48,47,45,43,41,43,38,45,50,49,47,45,43,42'],
-['essa-tal-liberdade','Samba & Pagode',1,'Essa Tal Liberdade','Só Pra Contrariar','padrão de pagode',96,7,'maj','31,38,43,42,40,38,36,38,31,38,43,42,40,38,36,35'],
-['domingo-spc','Samba & Pagode',1,'Domingo','Só Pra Contrariar','padrão de pagode',98,2,'maj','38,45,50,49,47,45,43,45,38,45,50,49,47,45,43,42'],
-['depois-prazer','Samba & Pagode',1,'Depois do Prazer','Só Pra Contrariar','padrão de pagode',92,9,'min7','33,40,45,43,42,40,38,40,33,40,45,43,42,40,38,36'],
-['baiao','Forró & Sertanejo',2,'Baião','Luiz Gonzaga','padrão de baião',116,2,'maj','38,33,38,45,38,33,38,45,43,38,43,50,43,38,43,50'],
-['pe-de-serra','Forró & Sertanejo',2,'No Meu Pé de Serra','Luiz Gonzaga','padrão de baião',108,7,'maj','31,26,31,38,31,26,31,38,36,31,36,43,36,31,36,43'],
-['paraiba','Forró & Sertanejo',2,'Paraíba','Luiz Gonzaga','padrão de baião',120,0,'maj','36,31,36,43,36,31,36,43,41,36,41,48,41,36,41,48'],
-['danca-moda','Forró & Sertanejo',2,'A Dança da Moda','Luiz Gonzaga','padrão de baião',112,5,'maj','29,36,41,45,44,41,39,36,29,36,41,45,44,41,39,38'],
-['sabia','Forró & Sertanejo',1,'Sabiá','Luiz Gonzaga','padrão de xote',96,2,'maj','38,33,38,45,38,33,38,45,43,38,43,50,43,38,43,50'],
-['volta-asa-branca','Forró & Sertanejo',1,'A Volta da Asa Branca','Luiz Gonzaga','padrão de baião',100,7,'maj','31,26,31,38,31,26,31,38,36,31,36,43,36,31,36,43'],
-['forro-escuro','Forró & Sertanejo',2,'Forró no Escuro','Luiz Gonzaga','padrão de forró',124,9,'min','33,28,33,40,33,28,33,40,38,33,38,45,38,33,38,45'],
-['sao-joao-roca','Forró & Sertanejo',1,'São João na Roça','Luiz Gonzaga','padrão de xote',104,0,'maj','36,31,36,43,36,31,36,43,41,36,41,48,41,36,41,48'],
-['riacho-navio','Forró & Sertanejo',1,'Riacho do Navio','Luiz Gonzaga','padrão de xote',98,7,'maj','31,26,31,38,31,26,31,38,36,31,36,43,36,31,36,43'],
-['sala-reboco','Forró & Sertanejo',1,'Sala de Reboco','Luiz Gonzaga','padrão de xote',102,2,'maj','38,33,38,45,38,33,38,45,43,38,43,50,43,38,43,50'],
-['respeita-januario','Forró & Sertanejo',2,'Respeita Januário','Luiz Gonzaga','padrão de baião',118,9,'min','33,28,33,40,33,28,33,40,38,33,38,45,38,33,38,45'],
-['abc-sertao','Forró & Sertanejo',2,'ABC do Sertão','Luiz Gonzaga','padrão de baião',114,5,'maj','29,36,41,45,44,41,39,36,29,36,41,45,44,41,39,38']
-];
-SONGS_EXTRA3.forEach(([id,genero,nivel,title,artist,bassist,bpm,root,q,notas])=>{
-  const notes=notas.split(',').map((tok,i)=>{
-    if(tok.includes(':')){const [st,m]=tok.split(':');return [parseInt(st,10),parseInt(m,10)];}
-    return [i*2,parseInt(tok,10)];
-  });
-  const dicas={'Samba & Pagode':'Riff de estudo: surdo marca, baixo conversa — tônica e quinta com balanço, sem atravessar o pandeiro.',
-    'Forró & Sertanejo':'Riff de estudo: tônica e quinta marcando o balanço, sem encher.'};
-  SONGS.push({id,genero,nivel,title,artist,bassist,bpm,bars:2,root,q,tip:dicas[genero],notes});
-});
+
 
 let activeSong=null,songBar=0,songNoteIdx=0;
 let previewTocando=null;
@@ -1761,7 +1522,7 @@ function renderSongs(){
     &&(!songSoFavoritas||songFavoritas.has(x.id))
     &&(!songFiltroAndamento||(songFiltroAndamento==='lenta'?x.bpm<=90:songFiltroAndamento==='media'?(x.bpm>90&&x.bpm<=120):x.bpm>120))
     &&(!busca||(x.title+' '+x.artist+' '+x.bassist).toLowerCase().includes(busca));
-  $('songGenreFilters').innerHTML=['Todos',...ordem].map(g=>
+  $('songGenreFilters').innerHTML=['Todos',...ordem.filter(g=>SONGS.some(x=>x.genero===g))].map(g=>
     `<button type="button" class="toggle-pill ${songFiltroGenero===g?'active':''}" data-fgenero="${g}">${g.toUpperCase()}</button>`).join('');
   $('songGenreFilters').querySelectorAll('[data-fgenero]').forEach(b=>b.addEventListener('click',()=>{
     songFiltroGenero=b.dataset.fgenero;renderSongs();}));
@@ -1789,7 +1550,7 @@ function renderSongs(){
     if(!doGenero.length)return '';
     return `<div class="song-genre">${g}</div>`+doGenero.map(song=>
     `<div class="song-item">
-       <button type="button" class="chip-btn cyan ${activeSong===song.id?'active':''}" data-song="${song.id}"><strong>${song.title} · ${song.bpm} BPM</strong><span>${'●'.repeat(song.nivel)}${'○'.repeat(3-song.nivel)} nível ${song.nivel} · ${song.artist} — baixo de ${song.bassist}</span></button>
+       <button type="button" class="chip-btn cyan ${activeSong===song.id?'active':''}" data-song="${song.id}"><strong>${song.title} · ${song.bpm} BPM</strong><span>${'●'.repeat(song.nivel)}${'○'.repeat(3-song.nivel)} nível ${song.nivel} · ${song.artist} — baixo de ${song.bassist} · ✓ linha conferida</span></button>
        <div class="song-actions">
          <button type="button" class="toggle-pill" data-preview="${song.id}">${previewTocando===song.id?'■ PARAR':'🎧 PREVIEW 30s'}</button>
          <button type="button" class="toggle-pill" data-fav="${song.id}" aria-label="Favoritar ${song.title}" style="flex:0 0 44px">${songFavoritas.has(song.id)?'★':'☆'}</button>

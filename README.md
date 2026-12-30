@@ -11,4 +11,4 @@ por microfone e trilha de evolução em 5 etapas.
 - Funciona offline depois da primeira abertura; preferências ficam no aparelho.
 - Sem login, sem coleta de dados.
 
-Versão atual: **v3.7.0** · https://ederdandan.github.io/bass-groove/
+Versão atual: **v4.0.0** · https://ederdandan.github.io/bass-groove/
