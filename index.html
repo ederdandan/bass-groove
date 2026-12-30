@@ -297,7 +297,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.0.0</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.1.0</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -636,7 +636,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.0.0</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.1.0</div>
           </div>
         </div>
         <div class="subcard">
@@ -663,7 +663,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.0.0</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.1.0</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -693,7 +693,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='4.0.0';
+const VERSION='4.1.0';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -851,7 +851,20 @@ const SONGS=[
   notes:[[0,28],[1,28],[2,28],[4,28],[5,28],[6,28],[8,28],[9,28],[10,28],[12,31],[13,31],[14,31],[16,28],[17,28],[18,28],[20,28],[21,28],[22,28],[24,26],[25,26],[26,26],[28,24],[29,24],[30,24]]},
  {id:'orion',genero:'Metal',nivel:3,title:'Orion (introdução)',artist:'Metallica',bassist:'Cliff Burton',bpm:120,bars:2,root:4,q:'min',
   tip:'O arpejo de abertura do Cliff: Mi menor desenhado com calma antes da tempestade.',
-  notes:[[0,28],[4,35],[8,40],[12,43],[16,47],[20,43],[24,40],[28,35]]}
+  notes:[[0,28],[4,35],[8,40],[12,43],[16,47],[20,43],[24,40],[28,35]]},
+ {id:'money',genero:'Rock',nivel:2,title:'Money',artist:'Pink Floyd',bassist:'Roger Waters',bpm:123,bars:2,root:11,q:'min',
+  tip:'Riff em 7/4 no original (aqui em 2 compassos de estudo): Si, oitava, Fá#, Si, Fá# grave, Lá, Si, Ré. Fonte: tablatura publicada conferida em 30/12/2026.',
+  notes:[[0,35],[4,47],[8,42],[12,35],[16,30],[20,33],[24,35],[28,38]]},
+ {id:'super-freak',genero:'Funk & Disco',nivel:2,title:'Super Freak',artist:'Rick James',bassist:'Oscar Alston',bpm:132,bars:2,root:9,q:'min7',
+  tip:'Riff principal com hammer-on Dó→Ré na corda Lá, descendo Si–Lá e respondendo Mi–Sol. Fonte: tablatura publicada conferida em 30/12/2026.',
+  notes:[[0,36],[2,38],[4,36],[6,35],[8,33],[12,28],[14,31],[16,35],[18,33],[20,36],[22,38],[24,36],[26,35],[28,33],[30,35]]},
+ {id:'my-girl',genero:'Pop',nivel:1,title:'My Girl',artist:'The Temptations',bassist:'James Jamerson',bpm:105,bars:2,root:0,q:'maj',
+  tip:'A subida da intro: Dó–Ré–Mi–Fá em semínimas, duas vezes. Simples e inesquecível. Fonte: transcrição publicada conferida em 30/12/2026.',
+  notes:[[0,36],[4,38],[8,40],[12,41],[16,36],[20,38],[24,40],[28,41]]},
+ {id:'walking-moon',genero:'Reggae',nivel:1,title:'Walking on the Moon',artist:'The Police',bassist:'Sting',bpm:146,bars:2,root:2,q:'min7',
+  tip:'Riff de três notas com muito ar: Dó, Dó, Ré… e a resposta Fá–Mi–Dó. O silêncio é metade da linha. Fonte: tablatura publicada conferida em 30/12/2026.',
+  notes:[[0,36],[6,36],[10,38],[16,41],[22,40],[26,36]]}
+
 
 ];
 /* [id,genero,nivel,titulo,artista,baixista,bpm,raiz,qualidade,notas]
