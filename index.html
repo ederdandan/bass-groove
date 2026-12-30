@@ -297,7 +297,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v3.6.0</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v3.7.0</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -487,6 +487,20 @@
             <select id="songBassistFilter" aria-label="Filtrar por baixista" style="flex:1;min-width:0;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--text)"></select>
             <button id="songClearFilters" class="toggle-pill" type="button">LIMPAR</button>
           </div>
+          <div class="toggle-row" style="margin-bottom:4px">
+            <select id="songTempoFilter" aria-label="Filtrar por andamento" style="flex:1;min-width:0;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--text)">
+              <option value="">Qualquer andamento</option>
+              <option value="lenta">Lentas (até 90 BPM)</option>
+              <option value="media">Médias (91–120 BPM)</option>
+              <option value="rapida">Rápidas (acima de 120)</option>
+            </select>
+            <select id="songSort" aria-label="Ordenar músicas" style="flex:1;min-width:0;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--text)">
+              <option value="nivel">Ordenar: nível</option>
+              <option value="nome">Ordenar: nome</option>
+              <option value="bpm">Ordenar: andamento</option>
+            </select>
+            <button id="songFavFilter" class="toggle-pill" type="button">★ FAVORITAS</button>
+          </div>
           <p class="hint" id="songCount"></p>
           <div id="songList" class="groove-list"></div>
           <div id="songPanel" style="display:none">
@@ -622,7 +636,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v3.6.0</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v3.7.0</div>
           </div>
         </div>
         <div class="subcard">
@@ -649,7 +663,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v3.6.0</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v3.7.0</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -679,7 +693,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='3.6.0';
+const VERSION='3.7.0';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -1089,7 +1103,8 @@ let activeSong=null,songBar=0,songNoteIdx=0;
 let previewTocando=null;
 const previewAudio=new Audio();previewAudio.preload='none';
 const previewCache={};
-function pararPreview(){previewAudio.pause();previewTocando=null;renderSongs();renderSongPanel();}
+function pararPreviewSemRender(){previewAudio.pause();previewTocando=null;}
+function pararPreview(){pararPreviewSemRender();renderSongs();renderSongPanel();}
 previewAudio.addEventListener('ended',pararPreview);
 async function tocarPreview(id){
   const song=SONGS.find(x=>x.id===id);if(!song)return;
@@ -1115,6 +1130,8 @@ async function tocarPreview(id){
   }
 }
 let songFiltroGenero='Todos',songFiltroNivel=0,songBusca='',songFiltroArtista='',songFiltroBaixista='';
+let songFiltroAndamento='',songOrdenacao='nivel',songSoFavoritas=false;
+let songFavoritas=new Set(JSON.parse(localStorage.getItem('bassgroove_favoritas')||'[]'));
 function getSong(){return SONGS.find(x=>x.id===activeSong)||null;}
 
 const CHECKLIST=[
@@ -1741,6 +1758,8 @@ function renderSongs(){
     &&(!songFiltroNivel||x.nivel===songFiltroNivel)
     &&(!songFiltroArtista||x.artist===songFiltroArtista)
     &&(!songFiltroBaixista||x.bassist===songFiltroBaixista)
+    &&(!songSoFavoritas||songFavoritas.has(x.id))
+    &&(!songFiltroAndamento||(songFiltroAndamento==='lenta'?x.bpm<=90:songFiltroAndamento==='media'?(x.bpm>90&&x.bpm<=120):x.bpm>120))
     &&(!busca||(x.title+' '+x.artist+' '+x.bassist).toLowerCase().includes(busca));
   $('songGenreFilters').innerHTML=['Todos',...ordem].map(g=>
     `<button type="button" class="toggle-pill ${songFiltroGenero===g?'active':''}" data-fgenero="${g}">${g.toUpperCase()}</button>`).join('');
@@ -1764,29 +1783,43 @@ function renderSongs(){
   const total=SONGS.filter(passa).length;
   $('songCount').textContent=total+' de '+SONGS.length+' músicas'+(total===0?' — nada com esse filtro, tente limpar a busca.':'');
   list.innerHTML=ordem.map(g=>{
-    const doGenero=SONGS.filter(x=>x.genero===g&&passa(x)).sort((a,b)=>a.nivel-b.nivel);
+    const doGenero=SONGS.filter(x=>x.genero===g&&passa(x)).sort((a,b)=>
+      songOrdenacao==='nome'?a.title.localeCompare(b.title):
+      songOrdenacao==='bpm'?a.bpm-b.bpm:a.nivel-b.nivel||a.title.localeCompare(b.title));
     if(!doGenero.length)return '';
     return `<div class="song-genre">${g}</div>`+doGenero.map(song=>
     `<div class="song-item">
        <button type="button" class="chip-btn cyan ${activeSong===song.id?'active':''}" data-song="${song.id}"><strong>${song.title} · ${song.bpm} BPM</strong><span>${'●'.repeat(song.nivel)}${'○'.repeat(3-song.nivel)} nível ${song.nivel} · ${song.artist} — baixo de ${song.bassist}</span></button>
        <div class="song-actions">
          <button type="button" class="toggle-pill" data-preview="${song.id}">${previewTocando===song.id?'■ PARAR':'🎧 PREVIEW 30s'}</button>
+         <button type="button" class="toggle-pill" data-fav="${song.id}" aria-label="Favoritar ${song.title}" style="flex:0 0 44px">${songFavoritas.has(song.id)?'★':'☆'}</button>
          <a class="toggle-pill" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center"
             href="https://www.youtube.com/results?search_query=${encodeURIComponent(song.artist+' '+song.title.replace(/\s*\(.*?\)\s*/g,''))}">▶ COMPLETA ↗</a>
        </div>
      </div>`).join('');
   }).join('');
+  list.querySelectorAll('[data-fav]').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const id=btn.dataset.fav;
+      if(songFavoritas.has(id))songFavoritas.delete(id);else songFavoritas.add(id);
+      localStorage.setItem('bassgroove_favoritas',JSON.stringify([...songFavoritas]));
+      renderSongs();
+    });
+  });
   list.querySelectorAll('[data-preview]').forEach(btn=>{
     btn.addEventListener('click',e=>{e.stopPropagation();tocarPreview(btn.dataset.preview);});
   });
   list.querySelectorAll('[data-song]').forEach(btn=>{
     btn.addEventListener('click',()=>{
-      if(activeSong===btn.dataset.song){activeSong=null;if(isPlaying)stopSequencer();}
+      if(activeSong===btn.dataset.song&&isPlaying){stopSequencer();}
       else{
         activeSong=btn.dataset.song;songBar=0;songNoteIdx=0;
         const song=getSong();
         state.bpm=song.bpm;state.bpmTouched=true;
         currentBar=0;save();updateHeader();renderGrooves();
+        pararPreviewSemRender();
+        startSequencer();
       }
       renderSongs();renderSongPanel();
       if(state.activeTab==='grooves')switchTab('grooves',false);
@@ -2258,9 +2291,19 @@ function init(){
   $('songSearch').addEventListener('input',e=>{songBusca=e.target.value;renderSongs();});
   $('songArtistFilter').addEventListener('change',e=>{songFiltroArtista=e.target.value;renderSongs();});
   $('songBassistFilter').addEventListener('change',e=>{songFiltroBaixista=e.target.value;renderSongs();});
+  $('songTempoFilter').addEventListener('change',e=>{songFiltroAndamento=e.target.value;renderSongs();});
+  $('songSort').addEventListener('change',e=>{songOrdenacao=e.target.value;renderSongs();});
+  $('songFavFilter').addEventListener('click',()=>{
+    songSoFavoritas=!songSoFavoritas;
+    $('songFavFilter').classList.toggle('active',songSoFavoritas);
+    renderSongs();
+  });
   $('songClearFilters').addEventListener('click',()=>{
     songFiltroGenero='Todos';songFiltroNivel=0;songBusca='';songFiltroArtista='';songFiltroBaixista='';
-    $('songSearch').value='';renderSongs();
+    songFiltroAndamento='';songSoFavoritas=false;
+    $('songSearch').value='';$('songTempoFilter').value='';
+    $('songFavFilter').classList.remove('active');
+    renderSongs();
   });
   $('soundSheetBtn').addEventListener('click',abrirSom);
   $('soundSheetClose').addEventListener('click',fecharSom);
