@@ -299,7 +299,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.3.1</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.4.0</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -505,8 +505,8 @@
           </div>
           <p class="hint" id="songCount"></p>
           <div class="toggle-row" style="margin-bottom:8px">
-            <button id="importMidiBtn" class="toggle-pill" type="button">⬆ IMPORTAR MEU MIDI</button>
-            <input id="importMidiFile" type="file" accept=".mid,.midi,audio/midi" style="display:none">
+            <button id="importMidiBtn" class="toggle-pill" type="button">⬆ IMPORTAR MEU MIDI OU PACOTE</button>
+            <input id="importMidiFile" type="file" accept=".mid,.midi,.json,audio/midi,application/json" style="display:none">
           </div>
           <p class="hint" id="importMsg"></p>
           <div id="songList" class="groove-list"></div>
@@ -643,7 +643,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.3.1</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.4.0</div>
           </div>
         </div>
         <div class="subcard">
@@ -670,7 +670,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.3.1</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.4.0</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -701,7 +701,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='4.3.1';
+const VERSION='4.4.0';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -2165,6 +2165,15 @@ function init(){
   $('importMidiFile').addEventListener('change',async e=>{
     const f=e.target.files[0];if(!f)return;
     try{
+      if(/\.json$/i.test(f.name)){
+        const pacote=JSON.parse(await f.text());
+        const musicas=(pacote.musicas||[]).filter(m=>m&&m.title&&Array.isArray(m.notes)&&m.notes.length);
+        if(!musicas.length)throw new Error('pacote vazio');
+        musicas.forEach(m=>{if(!SONGS.some(x=>x.id===m.id))SONGS.push(m);});
+        try{localStorage.setItem('bassgroove_importadas',JSON.stringify(SONGS.filter(x=>x.importada)));}catch(err){}
+        $('importMsg').textContent='Pacote importado: '+musicas.length+' linhas no filtro Importadas. Ficam só neste aparelho.';
+        renderSongs();e.target.value='';return;
+      }
       const r=parseMidi(await f.arrayBuffer());
       const titulo=f.name.replace(/\.(mid|midi)$/i,'').replace(/[-_]+/g,' ');
       const song={id:'imp-'+Date.now(),genero:'Importadas',nivel:2,title:titulo,artist:'seu arquivo',
