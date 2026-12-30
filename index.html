@@ -207,6 +207,14 @@
   details.mais-opcoes{margin-top:10px}
   details.mais-opcoes>summary{cursor:pointer;font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));
     letter-spacing:.08em;color:var(--amber);padding:8px 0}
+
+  #sheetBackdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:75}
+  #sheetBackdrop.open{display:block}
+  #tab-rig.sheet-open{background:var(--bg);z-index:80}
+  #tab-rig.sheet-open .grid-2{gap:10px}
+  #tab-rig .sheet-head{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}
+  .song-genre{font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));letter-spacing:.1em;
+    color:var(--amber);text-transform:uppercase;margin:14px 0 2px}
   @media (max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}
   @media (max-width:768px){
     .dock-tabs{display:none}
@@ -232,6 +240,7 @@
 </style>
 </head>
 <body>
+<div id="sheetBackdrop"></div>
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
@@ -285,7 +294,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v3.0.1</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v3.1.0</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -598,7 +607,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v3.0.1</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v3.1.0</div>
           </div>
         </div>
         <div class="subcard">
@@ -625,7 +634,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v3.0.1</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v3.1.0</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -655,7 +664,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='3.0.1';
+const VERSION='3.1.0';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -747,30 +756,74 @@ const GROOVES=[
 /* Baixos marcantes: riff principal em versão de estudo.
    notes: [passo global (semicolcheias), MIDI] */
 const SONGS=[
- {id:'another-one',nivel:1,title:'Another One Bites the Dust',artist:'Queen',bassist:'John Deacon',bpm:110,bars:2,root:4,q:'min',
+ {id:'another-one',genero:'Rock',nivel:1,title:'Another One Bites the Dust',artist:'Queen',bassist:'John Deacon',bpm:110,bars:2,root:4,q:'min',
   tip:'Espaço e precisão: notas curtas, oitava no tempo 2 e a descida Bb–A–G resolvendo no Mi.',
   notes:[[0,28],[2,28],[4,40],[6,28],[8,31],[10,28],[12,33],[14,35],[16,34],[18,33],[20,31],[22,28]]},
- {id:'billie-jean',nivel:2,title:'Billie Jean',artist:'Michael Jackson',bassist:'Louis Johnson',bpm:117,bars:2,root:6,q:'min7',
+ {id:'billie-jean',genero:'Pop',nivel:2,title:'Billie Jean',artist:'Michael Jackson',bassist:'Louis Johnson',bpm:117,bars:2,root:6,q:'min7',
   tip:'O loop perfeito: colcheias constantes desenhando F#m. Resistência e regularidade são o exercício.',
   notes:[[0,30],[2,37],[4,40],[6,42],[8,40],[10,37],[12,35],[14,37],[16,38],[18,37],[20,35],[22,37],[24,30],[26,37],[28,40],[30,42]]},
- {id:'good-times',nivel:2,title:'Good Times',artist:'Chic',bassist:'Bernard Edwards',bpm:110,bars:2,root:4,q:'min7',
+ {id:'good-times',genero:'Funk & Disco',nivel:2,title:'Good Times',artist:'Chic',bassist:'Bernard Edwards',bpm:110,bars:2,root:4,q:'min7',
   tip:'Disco em Mi dórico: a linha sobe pela escala e antecipa o compasso seguinte. Crisp e abafado.',
   notes:[[0,40],[4,38],[6,28],[8,31],[12,38],[14,40],[18,40],[20,38],[24,38],[26,40],[30,38]]},
- {id:'seven-nation',nivel:1,title:'Seven Nation Army',artist:'The White Stripes',bassist:'Jack White (guitarra oitavada)',bpm:124,bars:2,root:4,q:'min',
+ {id:'seven-nation',genero:'Rock',nivel:1,title:'Seven Nation Army',artist:'The White Stripes',bassist:'Jack White (guitarra oitavada)',bpm:124,bars:2,root:4,q:'min',
   tip:'Sete notas e o mundo inteiro reconhece. Toque com palheta e deixe cada nota soar.',
   notes:[[0,40],[4,43],[6,43],[8,42],[10,40],[12,38],[14,36],[16,35]]},
- {id:'under-pressure',nivel:1,title:'Under Pressure',artist:'Queen & David Bowie',bassist:'John Deacon',bpm:114,bars:2,root:2,q:'maj',
+ {id:'under-pressure',genero:'Rock',nivel:1,title:'Under Pressure',artist:'Queen & David Bowie',bassist:'John Deacon',bpm:114,bars:2,root:2,q:'maj',
   tip:'O “ding ding ding di-ding ding” em Ré: o ritmo é a assinatura, não as notas.',
   notes:[[0,38],[3,38],[4,38],[6,38],[8,38],[11,38],[12,33],[14,31],[16,38],[19,38],[20,38],[22,38],[24,38],[27,38],[28,33],[30,38]]},
- {id:'come-together',nivel:2,title:'Come Together',artist:'The Beatles',bassist:'Paul McCartney',bpm:82,bars:2,root:2,q:'min',
+ {id:'come-together',genero:'Rock',nivel:2,title:'Come Together',artist:'The Beatles',bassist:'Paul McCartney',bpm:82,bars:2,root:2,q:'min',
   tip:'Ré, ré, desliza pro Lá, salta pro Fá agudo e pousa no Ré oitava. Poucas notas, fraseado enorme.',
   notes:[[0,38],[2,38],[4,45],[8,53],[12,50],[16,38],[18,38],[20,45],[24,53],[28,50]]},
- {id:'chameleon',nivel:3,title:'Chameleon',artist:'Herbie Hancock',bassist:'Herbie Hancock / Paul Jackson',bpm:100,bars:2,root:10,q:'min7',
+ {id:'chameleon',genero:'Jazz & Fusion',nivel:3,title:'Chameleon',artist:'Herbie Hancock',bassist:'Herbie Hancock / Paul Jackson',bpm:100,bars:2,root:10,q:'min7',
   tip:'A linha de 12 notas em Bb dórico: aproximações cromáticas subindo pros acordes Bbm7 e Eb7.',
   notes:[[0,31],[1,32],[2,33],[3,34],[6,44],[9,46],[12,36],[13,37],[14,38],[15,39],[18,46],[21,49]]},
- {id:'the-chicken',nivel:3,title:'The Chicken',artist:'Jaco Pastorius',bassist:'Jaco Pastorius',bpm:112,bars:2,root:10,q:'dom7',
+ {id:'the-chicken',genero:'Jazz & Fusion',nivel:3,title:'The Chicken',artist:'Jaco Pastorius',bassist:'Jaco Pastorius',bpm:112,bars:2,root:10,q:'dom7',
   tip:'Funk em Bb7 com a pegada do Jaco: notas fantasmas entre os acentos deixam a linha respirar.',
   notes:[[0,34],[2,37],[4,39],[6,40],[8,41],[10,39],[12,37],[14,34],[16,39],[18,41],[20,43],[22,44],[24,46],[26,44],[28,41],[30,39]]}
+,
+ {id:'smoke',genero:'Rock',nivel:1,title:'Smoke on the Water',artist:'Deep Purple',bassist:'Roger Glover',bpm:112,bars:2,root:7,q:'min',
+  tip:'O riff mais tocado do rock, seguindo a guitarra: Sol, Si bemol, Dó — e a virada com Ré bemol.',
+  notes:[[0,43],[4,46],[6,48],[16,43],[20,46],[22,49],[24,48]]},
+ {id:'sunshine',genero:'Rock',nivel:2,title:'Sunshine of Your Love',artist:'Cream',bassist:'Jack Bruce',bpm:115,bars:2,root:2,q:'min',
+  tip:'Blues rock em Ré menor com a nota de passagem Ab que dá o tempero psicodélico.',
+  notes:[[0,38],[3,38],[6,36],[8,38],[11,41],[14,44],[16,43],[19,38],[22,36],[24,38],[27,41],[30,44]]},
+ {id:'give-it-away',genero:'Funk & Disco',nivel:2,title:'Give It Away',artist:'Red Hot Chili Peppers',bassist:'Flea',bpm:102,bars:2,root:4,q:'min',
+  tip:'Slap em Mi com oitavas estaladas. Use a técnica Slap na folha do som pra chegar perto.',
+  notes:[[0,28],[2,40],[4,28],[6,40],[8,31],[10,33],[12,28],[14,40],[16,28],[18,40],[20,31],[22,35],[24,33],[26,31],[28,28]]},
+ {id:'brick-house',genero:'Funk & Disco',nivel:2,title:'Brick House',artist:'Commodores',bassist:'Ronald LaPread',bpm:104,bars:2,root:9,q:'min7',
+  tip:'Funk em Lá menor subindo a pentatônica e resolvendo com espaço. Bolso fundo, nota curta.',
+  notes:[[0,33],[3,33],[6,36],[8,38],[11,40],[14,38],[16,36],[19,33],[22,31],[24,33]]},
+ {id:'want-you-back',genero:'Pop',nivel:3,title:'I Want You Back',artist:'The Jackson 5',bassist:'Wilton Felder',bpm:99,bars:2,root:8,q:'maj',
+  tip:'A descida melódica mais famosa da Motown (versão de estudo): o baixo canta junto com a voz.',
+  notes:[[0,44],[2,43],[4,41],[6,39],[8,37],[10,36],[12,34],[14,32],[16,37],[18,39],[20,41],[22,43],[24,44]]},
+ {id:'stayin-alive',genero:'Pop',nivel:1,title:"Stayin' Alive",artist:'Bee Gees',bassist:'Maurice Gibb',bpm:104,bars:2,root:5,q:'min7',
+  tip:'Disco em Fá menor: tônica e oitava marchando sem parar. Regularidade é tudo.',
+  notes:[[0,29],[2,41],[4,29],[6,41],[8,29],[10,41],[12,32],[14,34],[16,29],[18,41],[20,29],[22,41],[24,29],[26,41],[28,36],[30,34]]},
+ {id:'so-what',genero:'Jazz & Fusion',nivel:2,title:'So What',artist:'Miles Davis',bassist:'Paul Chambers',bpm:136,bars:2,root:2,q:'min7',
+  tip:'A resposta do baixo em Ré dórico: sobe a escala e volta. Espaço e intenção, sem pressa.',
+  notes:[[0,38],[4,40],[8,41],[12,43],[16,45],[20,43],[24,41],[28,40]]},
+ {id:'cantaloupe',genero:'Jazz & Fusion',nivel:2,title:'Cantaloupe Island',artist:'Herbie Hancock',bassist:'Ron Carter',bpm:120,bars:2,root:5,q:'min7',
+  tip:'Vamp em Fá menor: tônica, terça menor e quarta desenhando o acorde com elegância.',
+  notes:[[0,29],[4,32],[8,34],[12,32],[16,29],[20,32],[24,36],[28,34]]},
+ {id:'stir-it-up',genero:'Reggae',nivel:1,title:'Stir It Up',artist:'Bob Marley',bassist:'Aston “Family Man” Barrett',bpm:76,bars:2,root:9,q:'maj',
+  tip:'Reggae é espaço: tônica no tempo forte, quinta respondendo, e silêncio trabalhando a favor.',
+  notes:[[0,33],[6,40],[8,33],[14,38],[16,33],[22,40],[24,36],[30,38]]},
+ {id:'is-this-love',genero:'Reggae',nivel:1,title:'Is This Love',artist:'Bob Marley',bassist:'Aston “Family Man” Barrett',bpm:68,bars:2,root:6,q:'min',
+  tip:'Linha melódica e cantável em Fá sustenido menor — o baixo como segunda voz.',
+  notes:[[0,30],[4,37],[8,40],[12,42],[16,40],[20,37],[24,35],[28,37]]},
+ {id:'garota-ipanema',genero:'Samba & Bossa',nivel:1,title:'Garota de Ipanema',artist:'Tom Jobim',bassist:'padrão clássico de bossa',bpm:130,bars:2,root:5,q:'maj7',
+  tip:'O desenho da bossa: tônica e quinta alternando com antecipação, leve como o violão do João.',
+  notes:[[0,41],[6,36],[8,41],[14,36],[16,43],[22,38],[24,43],[30,38]]},
+ {id:'mas-que-nada',genero:'Samba & Bossa',nivel:2,title:'Mas Que Nada',artist:'Jorge Ben Jor',bassist:'padrão de samba-rock',bpm:128,bars:2,root:5,q:'min7',
+  tip:'Samba-rock em Fá menor: tônica marcada e a subida cromática que empurra o refrão.',
+  notes:[[0,29],[3,29],[6,36],[8,32],[11,34],[14,36],[16,29],[19,29],[22,36],[24,39],[27,38],[30,36]]},
+ {id:'trooper',genero:'Metal',nivel:2,title:'The Trooper',artist:'Iron Maiden',bassist:'Steve Harris',bpm:162,bars:2,root:4,q:'min',
+  tip:'O galope do Harris: semicolcheias em Mi com dois dedos alternando. Comece a 60% da velocidade.',
+  notes:[[0,28],[1,28],[2,28],[4,28],[5,28],[6,28],[8,28],[9,28],[10,28],[12,31],[13,31],[14,31],[16,28],[17,28],[18,28],[20,28],[21,28],[22,28],[24,26],[25,26],[26,26],[28,24],[29,24],[30,24]]},
+ {id:'orion',genero:'Metal',nivel:3,title:'Orion (introdução)',artist:'Metallica',bassist:'Cliff Burton',bpm:120,bars:2,root:4,q:'min',
+  tip:'O arpejo de abertura do Cliff: Mi menor desenhado com calma antes da tempestade.',
+  notes:[[0,28],[4,35],[8,40],[12,43],[16,47],[20,43],[24,40],[28,35]]}
+
 ];
 let activeSong=null,songBar=0,songNoteIdx=0;
 function getSong(){return SONGS.find(x=>x.id===activeSong)||null;}
@@ -1393,8 +1446,13 @@ function songNotesInBar(song,barIdx){
 }
 function renderSongs(){
   const list=$('songList');
-  list.innerHTML=[...SONGS].sort((a,b)=>a.nivel-b.nivel).map(song=>
+  const ordem=['Rock','Funk & Disco','Pop','Jazz & Fusion','Reggae','Samba & Bossa','Metal'];
+  list.innerHTML=ordem.map(g=>{
+    const doGenero=SONGS.filter(x=>x.genero===g).sort((a,b)=>a.nivel-b.nivel);
+    if(!doGenero.length)return '';
+    return `<div class="song-genre">${g}</div>`+doGenero.map(song=>
     `<button type="button" class="chip-btn cyan ${activeSong===song.id?'active':''}" data-song="${song.id}"><strong>${song.title} · ${song.bpm} BPM</strong><span>${'●'.repeat(song.nivel)}${'○'.repeat(3-song.nivel)} nível ${song.nivel} · ${song.artist} — baixo de ${song.bassist}</span></button>`).join('');
+  }).join('');
   list.querySelectorAll('[data-song]').forEach(btn=>{
     btn.addEventListener('click',()=>{
       if(activeSong===btn.dataset.song){activeSong=null;if(isPlaying)stopSequencer();}
@@ -1550,9 +1608,18 @@ function scheduleStep(stepGlobal,when){
     const barIdx=Math.floor(stepGlobal/16)%song.bars;
     const step=stepGlobal%16;
     const t=when;
-    if([0,8].includes(step))playDrum('kick',t);
-    if([4,12].includes(step))playDrum('snare',t);
-    if(step%2===0)playDrum('hat',t);
+    const bateria={
+      'Rock':{kick:[0,8],snare:[4,12],hat:[0,2,4,6,8,10,12,14]},
+      'Metal':{kick:[0,4,8,12],snare:[4,12],hat:[0,2,4,6,8,10,12,14]},
+      'Funk & Disco':{kick:[0,7,8],snare:[4,12],hat:[0,2,4,6,8,10,12,14]},
+      'Pop':{kick:[0,8],snare:[4,12],hat:[0,2,4,6,8,10,12,14]},
+      'Jazz & Fusion':{kick:[0,10],snare:[4,12],hat:[0,4,8,12]},
+      'Reggae':{kick:[8],snare:[8],hat:[0,4,8,12]},
+      'Samba & Bossa':{kick:[0,6,8,14],snare:[4,12],hat:[0,2,4,6,8,10,12,14]}
+    }[song.genero]||{kick:[0,8],snare:[4,12],hat:[0,2,4,6,8,10,12,14]};
+    if(bateria.kick.includes(step))playDrum(song.genero==='Samba & Bossa'?'zabumba':'kick',t);
+    if(bateria.snare.includes(step))playDrum('snare',t);
+    if(bateria.hat.includes(step))playDrum(song.genero==='Samba & Bossa'?'pandeiro':'hat',t);
     if(step===0)playHarmony({off:(song.root-state.root+12)%12,q:song.q},t);
     const found=song.notes.find(([st])=>st===barIdx*16+step);
     let note=null;
@@ -1561,7 +1628,7 @@ function scheduleStep(stepGlobal,when){
       note={si:p?p.si:-1,fret:p?p.fret:-1,midi,ghost:false};
       playBassNote(midi,t,Math.max(.24,stepDur()*1.8),1,false);
     }
-    visualQueue.push({time:t,step,barIdx,note,kick:[0,8].includes(step),
+    visualQueue.push({time:t,step,barIdx,note,kick:bateria.kick.includes(step),
       noteMs:note?Math.min(420,stepDur()*1800):0,song:true});
     return;
   }
@@ -1795,7 +1862,7 @@ function init(){
   document.querySelectorAll('.dock-tab-btn,.bnav-btn').forEach(btn=>{
     btn.addEventListener('click',()=>switchTab(btn.dataset.tab));
   });
-  $('rigBadgeBtn').addEventListener('click',()=>$('tab-rig').classList.add('sheet-open'));
+  $('rigBadgeBtn').addEventListener('click',()=>{const b=$('soundSheetBtn');if(b)b.click();else $('tab-rig').classList.add('sheet-open');});
   $('playStopBtn').addEventListener('click',()=>{isPlaying?stopSequencer():startSequencer();renderSongPanel();});
   $('bpmMinus').addEventListener('click',()=>setBpm(state.bpm-1));
   $('bpmPlus').addEventListener('click',()=>setBpm(state.bpm+1));
@@ -1852,8 +1919,11 @@ function init(){
       save();syncMixer();
     });
   });
-  $('soundSheetBtn').addEventListener('click',()=>$('tab-rig').classList.add('sheet-open'));
-  $('soundSheetClose').addEventListener('click',()=>$('tab-rig').classList.remove('sheet-open'));
+  const abrirSom=()=>{$('tab-rig').classList.add('sheet-open');$('sheetBackdrop').classList.add('open');};
+  const fecharSom=()=>{$('tab-rig').classList.remove('sheet-open');$('sheetBackdrop').classList.remove('open');};
+  $('soundSheetBtn').addEventListener('click',abrirSom);
+  $('soundSheetClose').addEventListener('click',fecharSom);
+  $('sheetBackdrop').addEventListener('click',fecharSom);
   $('earPlayBtn').addEventListener('click',()=>{
     ensureAudio();
     const ivs=[12,7,3];earIv=ivs[Math.floor(Math.random()*ivs.length)];
