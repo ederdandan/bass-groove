@@ -213,10 +213,13 @@
     .bottom-nav{display:block}
     .main{padding:10px 10px calc(76px + env(safe-area-inset-bottom));gap:10px}
     .topbar-inner{padding:8px 10px;gap:6px}
-    .brand-text{display:none}
+    .brand-title{font-size:calc(13px * var(--fs,1))}
+    body.transport-on .brand-title{font-size:calc(11px * var(--fs,1));white-space:normal;max-width:48px;line-height:1.1}
+    body.transport-on .brand-title .ver,body.transport-on .rig-badge{display:none}
+    body.transport-on .kick-led{display:none}
     .bpm-btn{width:24px}
     .bpm-input{width:38px}
-    .rig-badge{display:none}
+    .rig-badge{font-size:calc(9px * var(--fs,1));padding:1px 6px}
     .kick-label,.orient-label{display:none}
     .kick-led{padding:0 7px}
     .btn-play{padding:0 10px}
@@ -282,8 +285,8 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v3.0.0</span></span>
-        <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir Rig &amp; Timbre">P-Bass · SVT 8x10</button>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v3.0.1</span></span>
+        <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
     <div class="transport" id="transportBox">
@@ -595,7 +598,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v3.0.0</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v3.0.1</div>
           </div>
         </div>
         <div class="subcard">
@@ -622,7 +625,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v3.0.0</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v3.0.1</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -652,7 +655,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='3.0.0';
+const VERSION='3.0.1';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -1505,7 +1508,9 @@ function switchTab(tabId,scroll=true){
   state.activeTab=tabId;
   /* cada menu é uma tela: braço no Rig/Escalas, ritmo nos Grooves, nada no Afinador/Ajustes */
   const showFb=tabId==='scales'||(tabId==='grooves'&&!!activeSong);
-  $('transportBox').style.display=(tabId==='grooves'||tabId==='scales')?'':'none';
+  const transportOn=tabId==='grooves'||tabId==='scales';
+  $('transportBox').style.display=transportOn?'':'none';
+  document.body.classList.toggle('transport-on',transportOn);
   const showRhythm=tabId==='grooves';
   $('stagePanel').style.display=(showFb||showRhythm)?'':'none';
   $('fretboardWrap').style.display=showFb?'':'none';
@@ -1790,7 +1795,7 @@ function init(){
   document.querySelectorAll('.dock-tab-btn,.bnav-btn').forEach(btn=>{
     btn.addEventListener('click',()=>switchTab(btn.dataset.tab));
   });
-  $('rigBadgeBtn').addEventListener('click',()=>switchTab('rig'));
+  $('rigBadgeBtn').addEventListener('click',()=>$('tab-rig').classList.add('sheet-open'));
   $('playStopBtn').addEventListener('click',()=>{isPlaying?stopSequencer():startSequencer();renderSongPanel();});
   $('bpmMinus').addEventListener('click',()=>setBpm(state.bpm-1));
   $('bpmPlus').addEventListener('click',()=>setBpm(state.bpm+1));
