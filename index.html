@@ -299,7 +299,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.5.0</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.5.1</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -645,7 +645,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.5.0</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.5.1</div>
           </div>
         </div>
         <div class="subcard">
@@ -672,7 +672,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.5.0</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.5.1</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -703,7 +703,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='4.5.0';
+const VERSION='4.5.1';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -1659,6 +1659,10 @@ function renderSongs(){
         activeSong=id;songBar=0;songNoteIdx=0;
         const song=getSong();
         state.bpm=song.bpm;state.bpmTouched=true;
+        state.root=song.root;
+        state.scale=/min/.test(song.q)?'natural_minor':'major';
+        const sel=$('scaleSelect');if(sel)sel.value=state.scale;
+        renderFretboard();
         currentBar=0;save();updateHeader();renderGrooves();
         pararPreviewSemRender();
         await startSequencer();
@@ -1911,7 +1915,8 @@ function painelMusicaNoBraco(){
 }
 async function startSequencer(){
   pararPreviewSemRender();
-  if(activeSong){painelMusicaNoBraco();switchTab('scales');}
+  if(activeSong){painelMusicaNoBraco();switchTab('scales');
+    setTimeout(()=>{const p=$('songPanel');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});},120);}
   const ctx=ensureAudio();if(!ctx)return;
   if(micStream)stopMic();
   await ctx.resume().catch(()=>{});
