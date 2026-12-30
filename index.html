@@ -199,6 +199,14 @@
   .slider-row label{flex-shrink:1}
   select{max-width:100%}
   img,svg{max-width:100%}
+
+  #tab-rig.sheet-open{display:block;position:fixed;inset:auto 0 0 0;max-height:88dvh;overflow:auto;z-index:80;
+    background:var(--panel);border-top:2px solid var(--amber);border-radius:18px 18px 0 0;padding:16px;
+    box-shadow:0 -12px 40px rgba(0,0,0,.5)}
+  .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  details.mais-opcoes{margin-top:10px}
+  details.mais-opcoes>summary{cursor:pointer;font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));
+    letter-spacing:.08em;color:var(--amber);padding:8px 0}
   @media (max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}
   @media (max-width:768px){
     .dock-tabs{display:none}
@@ -274,11 +282,11 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v2.1.1</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v3.0.0</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir Rig &amp; Timbre">P-Bass · SVT 8x10</button>
       </div>
     </div>
-    <div class="transport">
+    <div class="transport" id="transportBox">
       <button id="playStopBtn" class="btn-play" type="button" aria-label="Tocar ou parar a banda"><span id="playIcon">▶</span><span id="playText">TOCAR</span></button>
       <div class="bpm-box">
         <button id="bpmMinus" class="bpm-btn" type="button" aria-label="Diminuir BPM">-</button>
@@ -321,14 +329,49 @@
 
   <section class="panel" aria-label="Painel de controle">
     <div class="dock-tabs" role="tablist">
-      <button class="dock-tab-btn active" data-tab="rig" type="button" role="tab" aria-selected="true">1. Rig &amp; Timbre</button>
-      <button class="dock-tab-btn" data-tab="grooves" type="button" role="tab" aria-selected="false">2. Grooves &amp; Banda</button>
-      <button class="dock-tab-btn" data-tab="scales" type="button" role="tab" aria-selected="false">3. Escalas &amp; Afinação</button>
-      <button class="dock-tab-btn" data-tab="tools" type="button" role="tab" aria-selected="false">4. Afinador &amp; Trilha</button>
+      <button class="dock-tab-btn active" data-tab="hoje" type="button" role="tab" aria-selected="true">1. Hoje</button>
+      <button class="dock-tab-btn" data-tab="grooves" type="button" role="tab" aria-selected="false">2. Tocar</button>
+      <button class="dock-tab-btn" data-tab="scales" type="button" role="tab" aria-selected="false">3. Braço</button>
+      <button class="dock-tab-btn" data-tab="tools" type="button" role="tab" aria-selected="false">4. Afinador</button>
       <button class="dock-tab-btn" data-tab="settings" type="button" role="tab" aria-selected="false">5. Ajustes</button>
     </div>
     <div class="dock-body">
-      <div id="tab-rig" class="tab-pane active" role="tabpanel">
+      <div id="tab-hoje" class="tab-pane active" role="tabpanel">
+        <div class="subcard" style="margin-bottom:14px">
+          <span class="section-label">Sua sessão de hoje · 10 a 15 minutos</span>
+          <p class="hint" style="margin-top:2px">Um passo de cada vez: trilha, uma música marcante e um groove. Sem pressa — constância vence intensidade.</p>
+          <div class="progress-bar-bg"><div id="hojeProgress" class="progress-bar-fill"></div></div>
+          <p class="hint" id="hojeProgressTxt"></p>
+          <div id="hojeCards" class="groove-list"></div>
+        </div>
+        <div class="grid-2">
+          <div class="subcard">
+            <span class="section-label">Fundamento do dia</span>
+            <p id="fundamentoTxt" style="font-size:calc(13px * var(--fs,1));line-height:1.55;margin:6px 0 0"></p>
+          </div>
+          <div class="subcard">
+            <span class="section-label">Treino de ouvido</span>
+            <p class="hint" style="margin-top:2px">Ouça a tônica e depois a segunda nota. O que você ouviu?</p>
+            <div class="toggle-row">
+              <button id="earPlayBtn" class="toggle-pill" type="button">▶ OUVIR</button>
+              <button class="toggle-pill ear-opt" data-iv="12" type="button">OITAVA</button>
+              <button class="toggle-pill ear-opt" data-iv="7" type="button">QUINTA</button>
+              <button class="toggle-pill ear-opt" data-iv="3" type="button">TERÇA MENOR</button>
+            </div>
+            <p class="hint" id="earResult">Acertos nesta sessão: 0/0</p>
+          </div>
+        </div>
+        <div class="subcard" style="margin-top:14px" id="trilhaCard">
+          <span class="section-label">Trilha de Evolução (5 Etapas)</span>
+          <div class="progress-bar-bg"><div id="progressFill" class="progress-bar-fill"></div></div>
+          <div id="checklistBox" class="check-list"></div>
+          <p class="hint">“Carregar” monta o exercício da etapa (groove, escala e mixer). Marque a caixa quando estiver dominando.</p>
+        </div>
+      </div>
+
+      <div id="tab-rig" class="tab-pane" role="tabpanel" aria-label="Som do baixo">
+        <div class="sheet-head"><span class="section-label" style="margin:0">Som do baixo</span>
+        <button id="soundSheetClose" class="toggle-pill" type="button">FECHAR ✕</button></div>
         <div class="grid-2">
           <div class="subcard">
             <span class="section-label">Modelo de Contrabaixo</span>
@@ -341,7 +384,7 @@
           <div class="subcard">
             <span class="section-label">Amplificador &amp; Caixa</span>
             <div id="ampModelGrid" class="chip-grid"></div>
-            <span class="section-label" style="margin-top:14px">Pré-Amp &amp; Saturação</span>
+            <span class="section-label" style="margin-top:14px">Saturação (drive) — sujeira controlada</span>
             <div class="toggle-row">
               <button id="ultraLoBtn" class="toggle-pill" type="button">ULTRA LO</button>
               <button id="ultraHiBtn" class="toggle-pill" type="button">ULTRA HI</button>
@@ -357,6 +400,9 @@
       </div>
 
       <div id="tab-grooves" class="tab-pane" role="tabpanel">
+        <div class="toggle-row" style="margin-bottom:12px">
+          <button id="soundSheetBtn" class="toggle-pill" type="button">🎛 SOM DO BAIXO (modelo, técnica, amp)</button>
+        </div>
         <div class="grid-2">
           <div class="subcard">
             <span class="section-label">Biblioteca de Grooves</span>
@@ -380,7 +426,7 @@
               <span id="speedVal" class="val">100%</span>
             </div>
             <div class="toggle-row">
-              <button id="tapTempoBtn" class="toggle-pill" type="button">TAP TEMPO</button>
+              <button id="tapTempoBtn" class="toggle-pill" type="button">MARCAR TEMPO TOCANDO</button>
               <button id="countInBtn" class="toggle-pill active" type="button">CONTAGEM 1 COMPASSO</button>
               <button id="suggestedBpmBtn" class="toggle-pill" type="button" style="display:none"></button>
             </div>
@@ -412,7 +458,7 @@
               <div class="mixer-ch"><div class="mixer-head"><span>Harmonia</span><button id="muteHarmony" class="btn-mute" type="button">ON</button></div>
                 <input id="volHarmony" type="range" min="0" max="100" value="55" aria-label="Volume da harmonia" /><span class="mixer-val" id="volHarmonyVal">55%</span></div>
             </div>
-            <p class="hint">Silenciar o baixo tira ele da banda pra você tocar junto — tocar numa casa do braço continua soando como prévia.</p>
+            <p class="hint">Silenciar o baixo tira ele da banda pra você tocar junto — tocar numa casa do braço continua soando como prévia.</p></details>
           </div>
         </div>
         <div class="subcard" style="margin-top:14px">
@@ -492,12 +538,6 @@
               <button id="autoTargetBtn" class="toggle-pill" type="button">ALVO AUTOMÁTICO</button>
             </div>
           </div>
-          <div class="subcard">
-            <span class="section-label">Trilha de Evolução (5 Etapas)</span>
-            <div class="progress-bar-bg"><div id="progressFill" class="progress-bar-fill"></div></div>
-            <div id="checklistBox" class="check-list"></div>
-            <p class="hint">“Carregar” monta o exercício da etapa (groove, escala e mixer). Marque a caixa quando estiver dominando.</p>
-          </div>
         </div>
       </div>
 
@@ -555,7 +595,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v2.1.1</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v3.0.0</div>
           </div>
         </div>
         <div class="subcard">
@@ -582,7 +622,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v2.1.1</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v3.0.0</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -599,9 +639,9 @@
 
 <nav class="bottom-nav" aria-label="Navegação inferior">
   <div class="bottom-nav-grid">
-    <button class="bnav-btn active" data-tab="rig" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg><span>Rig</span></button>
-    <button class="bnav-btn" data-tab="grooves" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg><span>Grooves</span></button>
-    <button class="bnav-btn" data-tab="scales" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="9" y1="4" x2="9" y2="20"></line><line x1="15" y1="4" x2="15" y2="20"></line></svg><span>Escalas</span></button>
+    <button class="bnav-btn active" data-tab="hoje" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg><span>Hoje</span></button>
+    <button class="bnav-btn" data-tab="grooves" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg><span>Tocar</span></button>
+    <button class="bnav-btn" data-tab="scales" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="9" y1="4" x2="9" y2="20"></line><line x1="15" y1="4" x2="15" y2="20"></line></svg><span>Braço</span></button>
     <button class="bnav-btn" data-tab="tools" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg><span>Afinador</span></button>
     <button class="bnav-btn" data-tab="settings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span>Ajustes</span></button>
   </div>
@@ -612,7 +652,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='2.1.1';
+const VERSION='3.0.0';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -704,28 +744,28 @@ const GROOVES=[
 /* Baixos marcantes: riff principal em versão de estudo.
    notes: [passo global (semicolcheias), MIDI] */
 const SONGS=[
- {id:'another-one',title:'Another One Bites the Dust',artist:'Queen',bassist:'John Deacon',bpm:110,bars:2,root:4,q:'min',
+ {id:'another-one',nivel:1,title:'Another One Bites the Dust',artist:'Queen',bassist:'John Deacon',bpm:110,bars:2,root:4,q:'min',
   tip:'Espaço e precisão: notas curtas, oitava no tempo 2 e a descida Bb–A–G resolvendo no Mi.',
   notes:[[0,28],[2,28],[4,40],[6,28],[8,31],[10,28],[12,33],[14,35],[16,34],[18,33],[20,31],[22,28]]},
- {id:'billie-jean',title:'Billie Jean',artist:'Michael Jackson',bassist:'Louis Johnson',bpm:117,bars:2,root:6,q:'min7',
+ {id:'billie-jean',nivel:2,title:'Billie Jean',artist:'Michael Jackson',bassist:'Louis Johnson',bpm:117,bars:2,root:6,q:'min7',
   tip:'O loop perfeito: colcheias constantes desenhando F#m. Resistência e regularidade são o exercício.',
   notes:[[0,30],[2,37],[4,40],[6,42],[8,40],[10,37],[12,35],[14,37],[16,38],[18,37],[20,35],[22,37],[24,30],[26,37],[28,40],[30,42]]},
- {id:'good-times',title:'Good Times',artist:'Chic',bassist:'Bernard Edwards',bpm:110,bars:2,root:4,q:'min7',
+ {id:'good-times',nivel:2,title:'Good Times',artist:'Chic',bassist:'Bernard Edwards',bpm:110,bars:2,root:4,q:'min7',
   tip:'Disco em Mi dórico: a linha sobe pela escala e antecipa o compasso seguinte. Crisp e abafado.',
   notes:[[0,40],[4,38],[6,28],[8,31],[12,38],[14,40],[18,40],[20,38],[24,38],[26,40],[30,38]]},
- {id:'seven-nation',title:'Seven Nation Army',artist:'The White Stripes',bassist:'Jack White (guitarra oitavada)',bpm:124,bars:2,root:4,q:'min',
+ {id:'seven-nation',nivel:1,title:'Seven Nation Army',artist:'The White Stripes',bassist:'Jack White (guitarra oitavada)',bpm:124,bars:2,root:4,q:'min',
   tip:'Sete notas e o mundo inteiro reconhece. Toque com palheta e deixe cada nota soar.',
   notes:[[0,40],[4,43],[6,43],[8,42],[10,40],[12,38],[14,36],[16,35]]},
- {id:'under-pressure',title:'Under Pressure',artist:'Queen & David Bowie',bassist:'John Deacon',bpm:114,bars:2,root:2,q:'maj',
+ {id:'under-pressure',nivel:1,title:'Under Pressure',artist:'Queen & David Bowie',bassist:'John Deacon',bpm:114,bars:2,root:2,q:'maj',
   tip:'O “ding ding ding di-ding ding” em Ré: o ritmo é a assinatura, não as notas.',
   notes:[[0,38],[3,38],[4,38],[6,38],[8,38],[11,38],[12,33],[14,31],[16,38],[19,38],[20,38],[22,38],[24,38],[27,38],[28,33],[30,38]]},
- {id:'come-together',title:'Come Together',artist:'The Beatles',bassist:'Paul McCartney',bpm:82,bars:2,root:2,q:'min',
+ {id:'come-together',nivel:2,title:'Come Together',artist:'The Beatles',bassist:'Paul McCartney',bpm:82,bars:2,root:2,q:'min',
   tip:'Ré, ré, desliza pro Lá, salta pro Fá agudo e pousa no Ré oitava. Poucas notas, fraseado enorme.',
   notes:[[0,38],[2,38],[4,45],[8,53],[12,50],[16,38],[18,38],[20,45],[24,53],[28,50]]},
- {id:'chameleon',title:'Chameleon',artist:'Herbie Hancock',bassist:'Herbie Hancock / Paul Jackson',bpm:100,bars:2,root:10,q:'min7',
+ {id:'chameleon',nivel:3,title:'Chameleon',artist:'Herbie Hancock',bassist:'Herbie Hancock / Paul Jackson',bpm:100,bars:2,root:10,q:'min7',
   tip:'A linha de 12 notas em Bb dórico: aproximações cromáticas subindo pros acordes Bbm7 e Eb7.',
   notes:[[0,31],[1,32],[2,33],[3,34],[6,44],[9,46],[12,36],[13,37],[14,38],[15,39],[18,46],[21,49]]},
- {id:'the-chicken',title:'The Chicken',artist:'Jaco Pastorius',bassist:'Jaco Pastorius',bpm:112,bars:2,root:10,q:'dom7',
+ {id:'the-chicken',nivel:3,title:'The Chicken',artist:'Jaco Pastorius',bassist:'Jaco Pastorius',bpm:112,bars:2,root:10,q:'dom7',
   tip:'Funk em Bb7 com a pegada do Jaco: notas fantasmas entre os acentos deixam a linha respirar.',
   notes:[[0,34],[2,37],[4,39],[6,40],[8,41],[10,39],[12,37],[14,34],[16,39],[18,41],[20,43],[22,44],[24,46],[26,44],[28,41],[30,39]]}
 ];
@@ -742,7 +782,7 @@ const CHECKLIST=[
 
 /* ================= estado + persistência ================= */
 const DEFAULTS={
-  activeTab:'rig',orientation:null,tuning:'4_std',root:0,scale:'major',displayMode:'notes',position:1,
+  activeTab:'hoje',orientation:null,tuning:'4_std',root:0,scale:'major',displayMode:'notes',position:1,
   bassModel:'precision',technique:'finger',stringType:'round',ampModel:'svt',ultraLo:false,ultraHi:false,drive:37,
   grooveId:'rock8',bpm:112,bpmTouched:false,speedPct:100,countIn:true,
   trainerOn:false,trainerEvery:4,trainerStep:2,trainerCeiling:140,
@@ -1165,9 +1205,9 @@ function effectiveBpm(){return Math.round(state.bpm*state.speedPct/100);}
 function updateHeader(){
   $('rigBadgeBtn').textContent=`${BASS_MODELS[state.bassModel].short} · ${AMP_MODELS[state.ampModel].short}`;
   $('bpmInput').value=state.bpm;
-  $('stageTuning').textContent=TUNINGS[state.tuning].label;
-  $('stageScale').textContent=`${ROOT_LABELS[state.root]} ${SCALES[state.scale].name.split(' (')[0]}`;
-  $('stageGroove').textContent=getGroove().name;
+  $('stageTuning').textContent='Afinação '+TUNINGS[state.tuning].label;
+  $('stageScale').textContent=`Escala de ${ROOT_LABELS[state.root]} ${SCALES[state.scale].name.split(' (')[0]}`;
+  $('stageGroove').textContent='Groove '+getGroove().name+' · Acorde';
   $('chordNow').textContent=chordName(getGroove().bars[currentBar]||getGroove().bars[0]);
   $('speedReadout').textContent=`${state.bpm} BPM × ${state.speedPct}% = ${effectiveBpm()}`;
   $('orientIcon').textContent=state.orientation==='horizontal'?'↔':'↕';
@@ -1300,6 +1340,7 @@ function renderTuner(){
   $('autoTargetBtn').classList.toggle('active',state.tunerTarget===null);
 }
 function renderChecklist(){
+  if($('hojeCards'))renderHoje();
   const cBox=$('checklistBox');let done=0;
   cBox.innerHTML=CHECKLIST.map(item=>{
     const checked=!!state.checklist[item.id];if(checked)done++;
@@ -1349,8 +1390,8 @@ function songNotesInBar(song,barIdx){
 }
 function renderSongs(){
   const list=$('songList');
-  list.innerHTML=SONGS.map(song=>
-    `<button type="button" class="chip-btn cyan ${activeSong===song.id?'active':''}" data-song="${song.id}"><strong>${song.title} · ${song.bpm} BPM</strong><span>${song.artist} — baixo de ${song.bassist}</span></button>`).join('');
+  list.innerHTML=[...SONGS].sort((a,b)=>a.nivel-b.nivel).map(song=>
+    `<button type="button" class="chip-btn cyan ${activeSong===song.id?'active':''}" data-song="${song.id}"><strong>${song.title} · ${song.bpm} BPM</strong><span>${'●'.repeat(song.nivel)}${'○'.repeat(3-song.nivel)} nível ${song.nivel} · ${song.artist} — baixo de ${song.bassist}</span></button>`).join('');
   list.querySelectorAll('[data-song]').forEach(btn=>{
     btn.addEventListener('click',()=>{
       if(activeSong===btn.dataset.song){activeSong=null;if(isPlaying)stopSequencer();}
@@ -1410,15 +1451,61 @@ function songStepTo(idx,play=true){
   }
 }
 
+
+const FUNDAMENTOS=[
+ 'Abafar é metade do som: cordas que você não está tocando ficam mudas — polegar da mão direita apoiado e dedos da esquerda encostando de leve nas vizinhas.',
+ 'Alterne os dedos indicador e médio da mão direita em toda colcheia. Um dedo só cansa e atrasa; dois dedos viram metrônomo.',
+ 'Polegar atrás do braço, mais ou menos no meio, sem apertar. A força vem do peso do braço, não da pegada.',
+ 'Toque perto da ponte pra som definido e perto do braço pra som redondo. Mesmo groove, duas intenções.',
+ 'Grave 30 segundos no celular tocando com a banda e ouça de fone. O ouvido de fora enxerga o que a mão não percebe.',
+ 'Nota curta também é nota: solte a pressão da esquerda sem tirar o dedo da corda pra encurtar o som sem ruído.',
+ 'Antes de acelerar, acerte devagar três vezes seguidas. Velocidade é consequência de precisão, não o contrário.'
+];
+let earIv=null,earScore=[0,0];
+function renderHoje(){
+  const done=CHECKLIST.filter(c=>state.checklist[c.id]).length;
+  $('hojeProgress').style.width=(done/CHECKLIST.length*100)+'%';
+  $('hojeProgressTxt').textContent=`Trilha: ${done} de ${CHECKLIST.length} etapas dominadas`;
+  const nextItem=CHECKLIST.find(c=>!state.checklist[c.id]);const nextIdx=nextItem?CHECKLIST.indexOf(nextItem):-1;
+  const day=Math.floor(Date.now()/86400000);
+  const nivel=Math.min(3,1+Math.floor(done/2));
+  const songsNivel=SONGS.filter(x=>x.nivel<=nivel);
+  const song=songsNivel[day%songsNivel.length];
+  const grooveIds=Object.keys(GROOVES);
+  const groove=GROOVES[grooveIds[day%grooveIds.length]];
+  const cards=[];
+  if(nextIdx>=0)cards.push(`<button type="button" class="chip-btn" id="hojeTrilha"><strong>1 · Continuar a trilha — ${CHECKLIST[nextIdx].title}</strong><span>${CHECKLIST[nextIdx].desc} Toque pra carregar o exercício.</span></button>`);
+  else cards.push(`<button type="button" class="chip-btn" id="hojeTrilha"><strong>1 · Trilha completa 🎉</strong><span>Revise a etapa que você mais gostou ou suba o nível nas músicas.</span></button>`);
+  cards.push(`<button type="button" class="chip-btn cyan" id="hojeSong"><strong>2 · Baixo marcante — ${song.title}</strong><span>${'●'.repeat(song.nivel)}${'○'.repeat(3-song.nivel)} nível ${song.nivel} · ${song.artist}, baixo de ${song.bassist}. Passo a passo e loop.</span></button>`);
+  cards.push(`<button type="button" class="chip-btn" id="hojeGroove"><strong>3 · Groove do dia — ${groove.name}</strong><span>${groove.desc} Toque junto com a banda e depois silencie o baixo no mixer.</span></button>`);
+  $('hojeCards').innerHTML=cards.join('');
+  $('fundamentoTxt').textContent=FUNDAMENTOS[day%FUNDAMENTOS.length];
+  $('hojeTrilha').addEventListener('click',()=>{
+    if(nextItem){const b=document.querySelector(`[data-load="${nextItem.id}"]`);if(b)b.click();}else switchTab('grooves');
+  });
+  $('hojeSong').addEventListener('click',()=>{
+    switchTab('grooves');
+    const btn=document.querySelector(`[data-song="${song.id}"]`);
+    if(btn&&activeSong!==song.id)btn.click();
+    setTimeout(()=>$('songPanel').scrollIntoView({behavior:'smooth'}),80);
+  });
+  $('hojeGroove').addEventListener('click',()=>{
+    state.groove=grooveIds[day%grooveIds.length];
+    if(!state.bpmTouched)state.bpm=groove.bpm;
+    currentBar=0;save();renderGrooves();updateHeader();switchTab('grooves');
+  });
+}
+
 function renderAll(){
   updateHeader();renderFretboard();renderRhythm();renderTab();
-  renderRig();renderGrooves();renderSongs();renderSongPanel();renderScales();renderTuner();renderChecklist();applyThemeFont();
+  renderHoje();renderRig();renderGrooves();renderSongs();renderSongPanel();renderScales();renderTuner();renderChecklist();applyThemeFont();
   syncMixer();
 }
 function switchTab(tabId,scroll=true){
   state.activeTab=tabId;
   /* cada menu é uma tela: braço no Rig/Escalas, ritmo nos Grooves, nada no Afinador/Ajustes */
-  const showFb=tabId==='rig'||tabId==='scales'||(tabId==='grooves'&&!!activeSong);
+  const showFb=tabId==='scales'||(tabId==='grooves'&&!!activeSong);
+  $('transportBox').style.display=(tabId==='grooves'||tabId==='scales')?'':'none';
   const showRhythm=tabId==='grooves';
   $('stagePanel').style.display=(showFb||showRhythm)?'':'none';
   $('fretboardWrap').style.display=showFb?'':'none';
@@ -1760,6 +1847,25 @@ function init(){
       save();syncMixer();
     });
   });
+  $('soundSheetBtn').addEventListener('click',()=>$('tab-rig').classList.add('sheet-open'));
+  $('soundSheetClose').addEventListener('click',()=>$('tab-rig').classList.remove('sheet-open'));
+  $('earPlayBtn').addEventListener('click',()=>{
+    ensureAudio();
+    const ivs=[12,7,3];earIv=ivs[Math.floor(Math.random()*ivs.length)];
+    const root=36+state.root;
+    playBassNote(root,0,.7,1,true);
+    setTimeout(()=>playBassNote(root+earIv,0,.7,1,true),750);
+    $('earResult').textContent='Ouvindo… qual foi o intervalo?';
+  });
+  document.querySelectorAll('.ear-opt').forEach(btn=>btn.addEventListener('click',()=>{
+    if(earIv===null){$('earResult').textContent='Toque em OUVIR primeiro.';return;}
+    earScore[1]++;
+    const ok=parseInt(btn.dataset.iv,10)===earIv;
+    if(ok)earScore[0]++;
+    $('earResult').textContent=(ok?'✓ Isso! ':'✗ Era '+(earIv===12?'oitava':earIv===7?'quinta':'terça menor')+'. ')+
+      `Acertos nesta sessão: ${earScore[0]}/${earScore[1]}`;
+    earIv=null;
+  }));
   $('songBarPrev').addEventListener('click',()=>{songBar--;renderSongPanel();});
   $('songBarNext').addEventListener('click',()=>{songBar++;renderSongPanel();});
   $('songPrevBtn').addEventListener('click',()=>songStepTo(songNoteIdx-1));
@@ -1831,7 +1937,7 @@ function init(){
     }
   });
   renderAll();
-  switchTab(['rig','grooves','scales','tools','settings'].includes(state.activeTab)?state.activeTab:'rig',false);
+  switchTab(['hoje','grooves','scales','tools','settings'].includes(state.activeTab)?state.activeTab:'hoje',false);
   /* PWA: manifesto embutido (arquivo único) + service worker quando publicado com sw.js ao lado */
   try{
     const icon='data:image/svg+xml,'+encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <defs>\n    <linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#171e2a\"/>\n      <stop offset=\"1\" stop-color=\"#0b0d10\"/>\n    </linearGradient>\n    <linearGradient id=\"board\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#2a1d12\"/>\n      <stop offset=\"1\" stop-color=\"#17100a\"/>\n    </linearGradient>\n    <linearGradient id=\"amber\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#fbbf24\"/>\n      <stop offset=\"1\" stop-color=\"#f59e0b\"/>\n    </linearGradient>\n    <radialGradient id=\"glow\" cx=\".62\" cy=\".36\" r=\".78\">\n      <stop offset=\"0\" stop-color=\"#f59e0b\" stop-opacity=\".30\"/>\n      <stop offset=\"1\" stop-color=\"#f59e0b\" stop-opacity=\"0\"/>\n    </radialGradient>\n  </defs>\n  <rect width=\"512\" height=\"512\" rx=\"104\" fill=\"url(#bg)\"/>\n  <rect width=\"512\" height=\"512\" rx=\"104\" fill=\"url(#glow)\"/>\n  <!-- escala do bra\u00e7o -->\n  <polygon points=\"128,58 384,58 436,458 76,458\" fill=\"url(#board)\" stroke=\"#3d2b18\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\n  <!-- casas -->\n  <g stroke=\"#8a97a8\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".85\">\n    <line x1=\"116\" y1=\"152\" x2=\"396\" y2=\"152\"/>\n    <line x1=\"104\" y1=\"250\" x2=\"408\" y2=\"250\"/>\n    <line x1=\"92\" y1=\"350\" x2=\"420\" y2=\"350\"/>\n  </g>\n  <!-- marca\u00e7\u00f5es da escala -->\n  <circle cx=\"256\" cy=\"201\" r=\"11\" fill=\"#e7dcc3\" opacity=\".9\"/>\n  <circle cx=\"256\" cy=\"300\" r=\"11\" fill=\"#e7dcc3\" opacity=\".9\"/>\n  <!-- pestana -->\n  <rect x=\"122\" y=\"50\" width=\"268\" height=\"17\" rx=\"8\" fill=\"#e7dcc3\"/>\n  <!-- cordas paradas (convergem pra pestana) -->\n  <g stroke-linecap=\"round\">\n    <line x1=\"176\" y1=\"58\" x2=\"148\" y2=\"452\" stroke=\"#64748b\" stroke-width=\"17\"/>\n    <line x1=\"238\" y1=\"58\" x2=\"224\" y2=\"452\" stroke=\"#7d8ca3\" stroke-width=\"13\"/>\n    <line x1=\"362\" y1=\"58\" x2=\"376\" y2=\"452\" stroke=\"#a8b6c9\" stroke-width=\"8\"/>\n  </g>\n  <!-- corda vibrando (o groove) -->\n  <path d=\"M300 58 C 258 122, 342 178, 300 250 C 258 322, 342 380, 302 452\"\n        fill=\"none\" stroke=\"url(#amber)\" stroke-width=\"19\" stroke-linecap=\"round\"/>\n  <!-- t\u00f4nica e nota tocando -->\n  <circle cx=\"158\" cy=\"250\" r=\"34\" fill=\"#10b981\"/>\n  <circle cx=\"158\" cy=\"250\" r=\"34\" fill=\"none\" stroke=\"#062118\" stroke-width=\"6\"/>\n  <circle cx=\"370\" cy=\"152\" r=\"27\" fill=\"#06b6d4\"/>\n  <circle cx=\"370\" cy=\"152\" r=\"27\" fill=\"none\" stroke=\"#06202a\" stroke-width=\"6\"/>\n</svg>\n");
