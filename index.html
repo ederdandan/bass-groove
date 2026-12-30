@@ -299,7 +299,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.4.1</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.4.2</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -506,6 +506,7 @@
           <p class="hint" id="songCount"></p>
           <div class="toggle-row" style="margin-bottom:8px">
             <button id="importMidiBtn" class="toggle-pill" type="button">⬆ IMPORTAR MEU MIDI OU PACOTE</button>
+            <button id="pararTudoBtn" class="toggle-pill" type="button">⏹ PARAR TUDO</button>
             <input id="importMidiFile" type="file" accept=".mid,.midi,.json,audio/midi,application/json" style="display:none">
           </div>
           <p class="hint" id="importMsg"></p>
@@ -643,7 +644,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.4.1</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.4.2</div>
           </div>
         </div>
         <div class="subcard">
@@ -670,7 +671,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.4.1</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.4.2</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -701,7 +702,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='4.4.1';
+const VERSION='4.4.2';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -884,8 +885,10 @@ const SONGS=[
 let activeSong=null,songBar=0,songNoteIdx=0;
 let previewTocando=null;
 const previewAudio=new Audio();previewAudio.preload='none';
-const previewCache={};
-function pararPreviewSemRender(){previewAudio.pause();previewTocando=null;}
+const previewCache={};let previewGeracao=0;
+function pararPreviewSemRender(){previewGeracao++;previewAudio.pause();
+  try{previewAudio.removeAttribute('src');previewAudio.load();}catch(e){}
+  previewTocando=null;}
 function pararPreview(){pararPreviewSemRender();renderSongs();renderSongPanel();}
 previewAudio.addEventListener('ended',pararPreview);
 async function tocarPreview(id){
@@ -893,7 +896,7 @@ async function tocarPreview(id){
   if(previewTocando===id){pararPreview();return;}
   if(typeof isPlaying!=='undefined'&&isPlaying&&typeof stopSequencer==='function')stopSequencer();
   previewAudio.pause();
-  previewTocando=id;renderSongs();renderSongPanel();
+  previewTocando=id;const geracao=++previewGeracao;renderSongs();renderSongPanel();
   try{
     if(!previewCache[id]){
       const termo=encodeURIComponent(song.title.replace(/\s*\(.*?\)\s*/g,'')+' '+song.artist.split('/')[0]);
@@ -903,7 +906,7 @@ async function tocarPreview(id){
       if(!achado)throw new Error('sem preview');
       previewCache[id]=achado.previewUrl;
     }
-    if(previewTocando!==id)return;
+    if(previewTocando!==id||geracao!==previewGeracao)return;
     previewAudio.src=previewCache[id];
     await previewAudio.play();
   }catch(e){
@@ -1919,6 +1922,17 @@ async function startSequencer(){
   visualRaf=requestAnimationFrame(visualLoop);
   requestWake();
 }
+function pararTudo(){
+  pararPreviewSemRender();
+  if(isPlaying)stopSequencer();
+  if(audioCtx&&master){
+    const t=audioCtx.currentTime;
+    master.gain.cancelScheduledValues(t);
+    master.gain.setTargetAtTime(.0001,t,.01);
+    master.gain.setTargetAtTime(.95,t+.35,.05);
+  }
+  renderSongs();renderSongPanel();
+}
 function stopSequencer(){
   isPlaying=false;
   if(seqTimer)clearInterval(seqTimer);seqTimer=null;
@@ -2063,7 +2077,7 @@ function init(){
     btn.addEventListener('click',()=>switchTab(btn.dataset.tab));
   });
   $('rigBadgeBtn').addEventListener('click',()=>{const b=$('soundSheetBtn');if(b)b.click();else $('tab-rig').classList.add('sheet-open');});
-  $('playStopBtn').addEventListener('click',()=>{isPlaying?stopSequencer():startSequencer();renderSongPanel();});
+  $('playStopBtn').addEventListener('click',()=>{if(isPlaying)pararTudo();else startSequencer();renderSongPanel();});
   $('bpmMinus').addEventListener('click',()=>setBpm(state.bpm-1));
   $('bpmPlus').addEventListener('click',()=>setBpm(state.bpm+1));
   $('bpmInput').addEventListener('change',e=>setBpm(parseInt(e.target.value,10)));
@@ -2164,6 +2178,8 @@ function init(){
   $('songNextBtn').addEventListener('click',()=>songStepTo(songNoteIdx+1));
   $('songPreviewBtn').addEventListener('click',()=>{if(activeSong)tocarPreview(activeSong);});
   $('importMidiBtn').addEventListener('click',()=>$('importMidiFile').click());
+  $('pararTudoBtn').addEventListener('click',pararTudo);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pararTudo();});
   $('importMidiFile').addEventListener('change',async e=>{
     const f=e.target.files[0];if(!f)return;
     try{
