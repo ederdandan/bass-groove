@@ -266,7 +266,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v2.0.3</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v2.1.0</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir Rig &amp; Timbre">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -407,6 +407,35 @@
             <p class="hint">Silenciar o baixo tira ele da banda pra você tocar junto — tocar numa casa do braço continua soando como prévia.</p>
           </div>
         </div>
+        <div class="subcard" style="margin-top:14px">
+          <span class="section-label">Baixos Marcantes — tablaturas de músicas conhecidas</span>
+          <div id="songList" class="groove-list"></div>
+          <div id="songPanel" style="display:none">
+            <div class="tab-head">
+              <span class="section-label" id="songTitle" style="text-transform:none;letter-spacing:0;font-size:calc(13px * var(--fs,1))"></span>
+              <div class="bar-nav">
+                <button id="songBarPrev" type="button" aria-label="Compasso anterior da música">‹</button>
+                <span id="songBarLabel">1/2</span>
+                <button id="songBarNext" type="button" aria-label="Próximo compasso da música">›</button>
+              </div>
+            </div>
+            <div id="songTabBox" class="tab-box"></div>
+            <p class="hint" id="songTip"></p>
+            <div class="toggle-row" style="margin-top:10px">
+              <button id="songPlayBtn" class="toggle-pill" type="button">▶ TOCAR EM LOOP</button>
+              <button id="songPrevBtn" class="toggle-pill" type="button">‹ NOTA ANTERIOR</button>
+              <button id="songNextBtn" class="toggle-pill" type="button">PRÓXIMA NOTA ›</button>
+            </div>
+            <div class="slider-row">
+              <label>Tempo da música</label>
+              <button id="songTempoMinus" class="bpm-btn" type="button" aria-label="Diminuir tempo">−5</button>
+              <span id="songTempoVal" class="val" style="min-width:110px;text-align:center"></span>
+              <button id="songTempoPlus" class="bpm-btn" type="button" aria-label="Aumentar tempo">+5</button>
+            </div>
+            <p class="hint" id="songStepInfo">Passo a passo: use “Próxima nota” pra andar pelo riff ouvindo cada nota e vendo onde ela cai na tablatura e no braço.</p>
+          </div>
+          <p class="hint">Versões de estudo do riff principal de cada música, pra aprender a linha e o estilo do baixista — não é a transcrição completa da gravação.</p>
+        </div>
       </div>
 
       <div id="tab-scales" class="tab-pane" role="tabpanel">
@@ -518,7 +547,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v2.0.3</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v2.1.0</div>
           </div>
         </div>
         <div class="subcard">
@@ -545,7 +574,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v2.0.3</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v2.1.0</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -575,7 +604,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='2.0.3';
+const VERSION='2.1.0';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -663,6 +692,38 @@ const GROOVES=[
    kick:[8],snare:[8],rim:[],hat:[0,2,4,6,8,10,12,14],shaker:[],chord:[4,12],
    hint:'One drop: bumbo e caixa juntos no tempo 3, nada no tempo 1. O espaço é o groove.'}
 ];
+
+/* Baixos marcantes: riff principal em versão de estudo.
+   notes: [passo global (semicolcheias), MIDI] */
+const SONGS=[
+ {id:'another-one',title:'Another One Bites the Dust',artist:'Queen',bassist:'John Deacon',bpm:110,bars:2,root:4,q:'min',
+  tip:'Espaço e precisão: notas curtas, oitava no tempo 2 e a descida Bb–A–G resolvendo no Mi.',
+  notes:[[0,28],[2,28],[4,40],[6,28],[8,31],[10,28],[12,33],[14,35],[16,34],[18,33],[20,31],[22,28]]},
+ {id:'billie-jean',title:'Billie Jean',artist:'Michael Jackson',bassist:'Louis Johnson',bpm:117,bars:2,root:6,q:'min7',
+  tip:'O loop perfeito: colcheias constantes desenhando F#m. Resistência e regularidade são o exercício.',
+  notes:[[0,30],[2,37],[4,40],[6,42],[8,40],[10,37],[12,35],[14,37],[16,38],[18,37],[20,35],[22,37],[24,30],[26,37],[28,40],[30,42]]},
+ {id:'good-times',title:'Good Times',artist:'Chic',bassist:'Bernard Edwards',bpm:110,bars:2,root:4,q:'min7',
+  tip:'Disco em Mi dórico: a linha sobe pela escala e antecipa o compasso seguinte. Crisp e abafado.',
+  notes:[[0,40],[4,38],[6,28],[8,31],[12,38],[14,40],[18,40],[20,38],[24,38],[26,40],[30,38]]},
+ {id:'seven-nation',title:'Seven Nation Army',artist:'The White Stripes',bassist:'Jack White (guitarra oitavada)',bpm:124,bars:2,root:4,q:'min',
+  tip:'Sete notas e o mundo inteiro reconhece. Toque com palheta e deixe cada nota soar.',
+  notes:[[0,40],[4,43],[6,43],[8,42],[10,40],[12,38],[14,36],[16,35]]},
+ {id:'under-pressure',title:'Under Pressure',artist:'Queen & David Bowie',bassist:'John Deacon',bpm:114,bars:2,root:2,q:'maj',
+  tip:'O “ding ding ding di-ding ding” em Ré: o ritmo é a assinatura, não as notas.',
+  notes:[[0,38],[3,38],[4,38],[6,38],[8,38],[11,38],[12,33],[14,31],[16,38],[19,38],[20,38],[22,38],[24,38],[27,38],[28,33],[30,38]]},
+ {id:'come-together',title:'Come Together',artist:'The Beatles',bassist:'Paul McCartney',bpm:82,bars:2,root:2,q:'min',
+  tip:'Ré, ré, desliza pro Lá, salta pro Fá agudo e pousa no Ré oitava. Poucas notas, fraseado enorme.',
+  notes:[[0,38],[2,38],[4,45],[8,53],[12,50],[16,38],[18,38],[20,45],[24,53],[28,50]]},
+ {id:'chameleon',title:'Chameleon',artist:'Herbie Hancock',bassist:'Herbie Hancock / Paul Jackson',bpm:100,bars:2,root:10,q:'min7',
+  tip:'A linha de 12 notas em Bb dórico: aproximações cromáticas subindo pros acordes Bbm7 e Eb7.',
+  notes:[[0,31],[1,32],[2,33],[3,34],[6,44],[9,46],[12,36],[13,37],[14,38],[15,39],[18,46],[21,49]]},
+ {id:'the-chicken',title:'The Chicken',artist:'Jaco Pastorius',bassist:'Jaco Pastorius',bpm:112,bars:2,root:10,q:'dom7',
+  tip:'Funk em Bb7 com a pegada do Jaco: notas fantasmas entre os acentos deixam a linha respirar.',
+  notes:[[0,34],[2,37],[4,39],[6,40],[8,41],[10,39],[12,37],[14,34],[16,39],[18,41],[20,43],[22,44],[24,46],[26,44],[28,41],[30,39]]}
+];
+let activeSong=null,songBar=0,songNoteIdx=0;
+function getSong(){return SONGS.find(x=>x.id===activeSong)||null;}
+
 const CHECKLIST=[
   {id:'c1',title:'1. Tônica + Bumbo',desc:'Tocar a tônica exatamente junto com o bumbo.',load:{grooveId:'rock8',scale:'penta_maj',muteBass:true,muteHarmony:true,speedPct:80}},
   {id:'c2',title:'2. Tônica, Quinta e Oitava (1-5-8)',desc:'Base de rock, pop, sertanejo e baladas.',load:{grooveId:'rock8',scale:'major',displayMode:'intervals',muteBass:false,muteHarmony:false,speedPct:90}},
@@ -1267,15 +1328,89 @@ function applyThemeFont(){
   const meta=document.querySelector('meta[name="theme-color"]');
   if(meta)meta.content=state.theme==='dark'?'#0b0d10':state.theme==='light'?'#f4f1ea':'#e9dfc9';
 }
+
+function songNotesInBar(song,barIdx){
+  const notes={};
+  song.notes.forEach(([step,midi])=>{
+    if(Math.floor(step/16)===barIdx){
+      const p=findPosition(midi);
+      notes[step%16]={si:p?p.si:-1,fret:p?p.fret:-1,midi,ghost:false};
+    }
+  });
+  return notes;
+}
+function renderSongs(){
+  const list=$('songList');
+  list.innerHTML=SONGS.map(song=>
+    `<button type="button" class="chip-btn cyan ${activeSong===song.id?'active':''}" data-song="${song.id}"><strong>${song.title} · ${song.bpm} BPM</strong><span>${song.artist} — baixo de ${song.bassist}</span></button>`).join('');
+  list.querySelectorAll('[data-song]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(activeSong===btn.dataset.song){activeSong=null;if(isPlaying)stopSequencer();}
+      else{
+        activeSong=btn.dataset.song;songBar=0;songNoteIdx=0;
+        const song=getSong();
+        state.bpm=song.bpm;state.bpmTouched=true;
+        currentBar=0;save();updateHeader();renderGrooves();
+      }
+      renderSongs();renderSongPanel();
+      if(state.activeTab==='grooves')switchTab('grooves',false);
+    });
+  });
+}
+function renderSongPanel(){
+  const song=getSong(),panel=$('songPanel');
+  panel.style.display=song?'':'none';
+  if(!song)return;
+  songBar=((songBar%song.bars)+song.bars)%song.bars;
+  $('songTitle').textContent=`${song.title} — ${song.artist} · baixo de ${song.bassist}`;
+  $('songTip').textContent=song.tip;
+  $('songBarLabel').textContent=`${songBar+1}/${song.bars}`;
+  $('songTempoVal').textContent=`${state.bpm} BPM × ${state.speedPct}% = ${effectiveBpm()}`;
+  $('songPlayBtn').textContent=isPlaying?'■ PARAR O LOOP':'▶ TOCAR EM LOOP';
+  const notes=songNotesInBar(song,songBar);
+  const strs=TUNINGS[state.tuning].strings,W=3,cols=48;
+  const lines=strs.map(str=>{
+    const siLow=stringsLowHigh().findIndex(x=>x.midi===str.midi&&x.name===str.name);
+    const arr=new Array(cols).fill('-');
+    Object.entries(notes).forEach(([step,n])=>{
+      if(n.si!==siLow)return;
+      const label=String(n.fret),col=parseInt(step,10)*W;
+      for(let k=0;k<label.length&&col+k<cols;k++)arr[col+k]=label[k];
+    });
+    return str.name.padEnd(2,' ')+'|'+arr.join('')+'|';
+  });
+  const count=new Array(cols).fill(' ');
+  SUBDIV.forEach((x,i)=>{count[i*W]=x;});
+  const marker=new Array(cols).fill(' ');
+  const cur=song.notes[songNoteIdx];
+  if(cur&&Math.floor(cur[0]/16)===songBar)marker[(cur[0]%16)*W]='^';
+  $('songTabBox').textContent=lines.join('\n')+'   '+count.join('')+'\n   '+marker.join('');
+}
+function songStepTo(idx,play=true){
+  const song=getSong();if(!song)return;
+  songNoteIdx=((idx%song.notes.length)+song.notes.length)%song.notes.length;
+  const [step,midi]=song.notes[songNoteIdx];
+  songBar=Math.floor(step/16);
+  renderSongPanel();
+  const p=findPosition(midi);
+  const strName=p?stringsLowHigh()[p.si].name:'?';
+  $('songStepInfo').textContent=`Nota ${songNoteIdx+1}/${song.notes.length}: ${noteName(midi)}${Math.floor(midi/12)-1} — corda ${strName}, casa ${p?p.fret:'?'} · compasso ${songBar+1}, tempo ${SUBDIV[step%16]}`;
+  if(play){
+    ensureAudio();
+    playBassNote(midi,0,.6,1.05,true);
+    if(p)flashCell(p.si,p.fret,500);
+  }
+}
+
 function renderAll(){
   updateHeader();renderFretboard();renderRhythm();renderTab();
-  renderRig();renderGrooves();renderScales();renderTuner();renderChecklist();applyThemeFont();
+  renderRig();renderGrooves();renderSongs();renderSongPanel();renderScales();renderTuner();renderChecklist();applyThemeFont();
   syncMixer();
 }
 function switchTab(tabId,scroll=true){
   state.activeTab=tabId;
   /* cada menu é uma tela: braço no Rig/Escalas, ritmo nos Grooves, nada no Afinador/Ajustes */
-  const showFb=tabId==='rig'||tabId==='scales';
+  const showFb=tabId==='rig'||tabId==='scales'||(tabId==='grooves'&&!!activeSong);
   const showRhythm=tabId==='grooves';
   $('stagePanel').style.display=(showFb||showRhythm)?'':'none';
   $('fretboardWrap').style.display=showFb?'':'none';
@@ -1310,6 +1445,26 @@ document.addEventListener('visibilitychange',()=>{
   }
 });
 function scheduleStep(stepGlobal,when){
+  const song=getSong();
+  if(song&&state.activeTab==='grooves'){
+    const barIdx=Math.floor(stepGlobal/16)%song.bars;
+    const step=stepGlobal%16;
+    const t=when;
+    if([0,8].includes(step))playDrum('kick',t);
+    if([4,12].includes(step))playDrum('snare',t);
+    if(step%2===0)playDrum('hat',t);
+    if(step===0)playHarmony({off:(song.root-state.root+12)%12,q:song.q},t);
+    const found=song.notes.find(([st])=>st===barIdx*16+step);
+    let note=null;
+    if(found){
+      const midi=found[1],p=findPosition(midi);
+      note={si:p?p.si:-1,fret:p?p.fret:-1,midi,ghost:false};
+      playBassNote(midi,t,Math.max(.24,stepDur()*1.8),1,false);
+    }
+    visualQueue.push({time:t,step,barIdx,note,kick:[0,8].includes(step),
+      noteMs:note?Math.min(420,stepDur()*1800):0,song:true});
+    return;
+  }
   const g=getGroove();
   const barIdx=Math.floor(stepGlobal/16)%g.bars.length;
   const step=stepGlobal%16;
@@ -1358,7 +1513,12 @@ function visualLoop(){
       continue;
     }
     if(ev.trainer){updateHeader();renderGrooves();continue;}
-    markStep(ev.step,ev.barIdx);
+    if(ev.song){
+      document.querySelectorAll('.rhythm-step').forEach((el,i)=>el.classList.toggle('current',i===ev.step));
+      if(ev.barIdx!==songBar){songBar=ev.barIdx;renderSongPanel();}
+      const s2=getSong();
+      if(s2)$('chordNow').textContent=noteName(s2.root)+QUALITIES[s2.q].suffix;
+    }else markStep(ev.step,ev.barIdx);
     if(ev.kick){
       const led=$('kickLed');led.classList.add('pulse');
       setTimeout(()=>led.classList.remove('pulse'),110);
@@ -1386,6 +1546,7 @@ async function startSequencer(){
     startAt+=4*beat;
   }
   nextStepTime=startAt;
+  renderSongPanel();
   schedulerTick();
   seqTimer=setInterval(schedulerTick,25);
   visualRaf=requestAnimationFrame(visualLoop);
@@ -1406,6 +1567,7 @@ function stopSequencer(){
   currentBar=0;tabBar=0;renderTab();
   document.querySelectorAll('.prog-chip').forEach((el,i)=>el.classList.toggle('now',i===0));
   $('chordNow').textContent=chordName(getGroove().bars[0]);
+  renderSongPanel();
   document.querySelectorAll('.rhythm-step').forEach(el=>el.classList.remove('current'));
   document.querySelectorAll('.note-pill.playing-now').forEach(el=>el.classList.remove('playing-now'));
   releaseWake();
@@ -1534,7 +1696,7 @@ function init(){
     btn.addEventListener('click',()=>switchTab(btn.dataset.tab));
   });
   $('rigBadgeBtn').addEventListener('click',()=>switchTab('rig'));
-  $('playStopBtn').addEventListener('click',()=>{isPlaying?stopSequencer():startSequencer();});
+  $('playStopBtn').addEventListener('click',()=>{isPlaying?stopSequencer():startSequencer();renderSongPanel();});
   $('bpmMinus').addEventListener('click',()=>setBpm(state.bpm-1));
   $('bpmPlus').addEventListener('click',()=>setBpm(state.bpm+1));
   $('bpmInput').addEventListener('change',e=>setBpm(parseInt(e.target.value,10)));
@@ -1590,6 +1752,16 @@ function init(){
       save();syncMixer();
     });
   });
+  $('songBarPrev').addEventListener('click',()=>{songBar--;renderSongPanel();});
+  $('songBarNext').addEventListener('click',()=>{songBar++;renderSongPanel();});
+  $('songPrevBtn').addEventListener('click',()=>songStepTo(songNoteIdx-1));
+  $('songNextBtn').addEventListener('click',()=>songStepTo(songNoteIdx+1));
+  $('songPlayBtn').addEventListener('click',()=>{
+    if(isPlaying)stopSequencer();else startSequencer();
+    renderSongPanel();
+  });
+  $('songTempoMinus').addEventListener('click',()=>{setBpm(state.bpm-5);renderSongPanel();});
+  $('songTempoPlus').addEventListener('click',()=>{setBpm(state.bpm+5);renderSongPanel();});
   $('barPrev').addEventListener('click',()=>{tabBar--;renderTab();});
   $('barNext').addEventListener('click',()=>{tabBar++;renderTab();});
   $('tuningSelect').addEventListener('change',e=>{
