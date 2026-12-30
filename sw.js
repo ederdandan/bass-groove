@@ -1,5 +1,5 @@
-const CACHE = 'bass-groove-v2.0.0';
-const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg'];
+const CACHE = 'bass-groove-v2.0.1';
+const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
