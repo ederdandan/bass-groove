@@ -212,7 +212,9 @@
   #sheetBackdrop.open{display:block}
   #tab-rig.sheet-open{background:var(--bg);z-index:80}
   #tab-rig.sheet-open .grid-2{gap:10px}
-  #tab-rig .sheet-head{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}
+  #tab-rig.sheet-open{padding-top:0}
+  #tab-rig .sheet-head{position:sticky;top:0;background:var(--bg);padding:14px 2px 10px;z-index:20;
+    box-shadow:0 10px 14px -10px rgba(0,0,0,.35)}
   .song-item{display:flex;flex-direction:column;gap:4px}
   .song-actions{display:flex;gap:6px}
   .song-actions .toggle-pill{flex:1;justify-content:center;font-size:calc(10px * var(--fs,1));padding:6px 8px}
@@ -297,7 +299,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.1.1</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.1.2</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -636,7 +638,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.1.1</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.1.2</div>
           </div>
         </div>
         <div class="subcard">
@@ -663,7 +665,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.1.1</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.1.2</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -693,7 +695,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='4.1.1';
+const VERSION='4.1.2';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
