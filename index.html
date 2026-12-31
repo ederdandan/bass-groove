@@ -299,7 +299,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v5.0.0</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.8.0</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -526,6 +526,7 @@
               <button id="songPlayBtn" class="toggle-pill" type="button">▶ TOCAR EM LOOP</button>
               <button id="songPreviewBtn" class="toggle-pill" type="button">🎧 PREVIEW 30s DO ORIGINAL</button>
               <a id="songYoutubeLink" class="toggle-pill" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">▶ MÚSICA COMPLETA NO YOUTUBE ↗</a>
+            <a id="songFonteLink" class="toggle-pill" target="_blank" rel="noopener" style="display:none">🎼 TABLATURA COMPLETA ↗</a>
               <button id="songPrevBtn" class="toggle-pill" type="button">‹ NOTA ANTERIOR</button>
               <button id="songNextBtn" class="toggle-pill" type="button">PRÓXIMA NOTA ›</button>
             </div>
@@ -645,7 +646,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v5.0.0</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.8.0</div>
           </div>
         </div>
         <div class="subcard">
@@ -672,7 +673,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v5.0.0</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.8.0</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -703,7 +704,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='5.0.0';
+const VERSION='4.8.0';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -795,85 +796,85 @@ const GROOVES=[
 /* Baixos marcantes: riff principal em versão de estudo.
    notes: [passo global (semicolcheias), MIDI] */
 const SONGS=[
- {id:'another-one',genero:'Rock',nivel:1,title:'Another One Bites the Dust',artist:'Queen',bassist:'John Deacon',bpm:110,bars:2,root:4,q:'min',
+ {id:'another-one',genero:'Rock',nivel:1,title:'Another One Bites the Dust',artist:'Queen',bassist:'John Deacon',bpm:110,bars:2,root:4,q:'min',fonteTab:'https://www.bigbasstabs.com/queen_bass_tabs/another_one_bites_the_dust_ver_19.html',
   tip:'Espaço e precisão: notas curtas, oitava no tempo 2 e a descida Bb–A–G resolvendo no Mi.',
   notes:[[0,28],[2,28],[4,40],[6,28],[8,31],[10,28],[12,33],[14,35],[16,34],[18,33],[20,31],[22,28]]},
  {id:'billie-jean',genero:'Pop',nivel:2,title:'Billie Jean',artist:'Michael Jackson',bassist:'Louis Johnson',bpm:117,bars:2,root:6,q:'min7',
   tip:'O loop perfeito: colcheias constantes desenhando F#m, notas curtas e secas, com a cabasa em semicolcheias por cima. Bateria conferida: bumbo 1 e 3, caixa 2 e 4 (Ndugu Chancler).',
   shaker16:true,semAcorde:true,curto:true,
   notes:[[0,30],[2,37],[4,40],[6,42],[8,40],[10,37],[12,35],[14,37],[16,38],[18,37],[20,35],[22,37],[24,30],[26,37],[28,40],[30,42]]},
- {id:'good-times',genero:'Funk & Disco',nivel:2,title:'Good Times',artist:'Chic',bassist:'Bernard Edwards',bpm:110,bars:2,root:4,q:'min7',
+ {id:'good-times',genero:'Funk & Disco',nivel:2,title:'Good Times',artist:'Chic',bassist:'Bernard Edwards',bpm:110,bars:2,root:4,q:'min7',fonteTab:'https://tabs.ultimate-guitar.com/tab/chic/good-times-bass-1501154',
   tip:'Disco em Mi dórico: a linha sobe pela escala e antecipa o compasso seguinte. Crisp e abafado.',
   notes:[[0,40],[4,38],[6,28],[8,31],[12,38],[14,40],[18,40],[20,38],[24,38],[26,40],[30,38]]},
- {id:'seven-nation',genero:'Rock',nivel:1,title:'Seven Nation Army',artist:'The White Stripes',bassist:'Jack White (guitarra oitavada)',bpm:124,bars:2,root:4,q:'min',
+ {id:'seven-nation',genero:'Rock',nivel:1,title:'Seven Nation Army',artist:'The White Stripes',bassist:'Jack White (guitarra oitavada)',bpm:124,bars:2,root:4,q:'min',fonteTab:'https://tabs.ultimate-guitar.com/tab/the-white-stripes/seven-nation-army-bass-50374',
   tip:'Sete notas e o mundo inteiro reconhece. Toque com palheta e deixe cada nota soar.',
   notes:[[0,40],[4,43],[6,43],[8,42],[10,40],[12,38],[14,36],[16,35]]},
  {id:'under-pressure',genero:'Rock',nivel:1,title:'Under Pressure',artist:'Queen & David Bowie',bassist:'John Deacon',bpm:114,bars:2,root:2,q:'maj',
   tip:'O “ding ding ding di-ding ding” em Ré: o ritmo é a assinatura, não as notas.',
   notes:[[0,38],[3,38],[4,38],[6,38],[8,38],[11,38],[12,33],[14,31],[16,38],[19,38],[20,38],[22,38],[24,38],[27,38],[28,33],[30,38]]},
- {id:'come-together',genero:'Rock',nivel:2,title:'Come Together',artist:'The Beatles',bassist:'Paul McCartney',bpm:82,bars:2,root:2,q:'min',
+ {id:'come-together',genero:'Rock',nivel:2,title:'Come Together',artist:'The Beatles',bassist:'Paul McCartney',bpm:82,bars:2,root:2,q:'min',fonteTab:'https://www.bigbasstabs.com/the_beatles_bass_tabs/come_together_ver_4.html',
   tip:'Ré, ré, desliza pro Lá, salta pro Fá agudo e pousa no Ré oitava. Poucas notas, fraseado enorme.',
   notes:[[0,38],[2,38],[4,45],[8,53],[12,50],[16,38],[18,38],[20,45],[24,53],[28,50]]},
- {id:'chameleon',genero:'Jazz & Fusion',nivel:3,title:'Chameleon',artist:'Herbie Hancock',bassist:'Herbie Hancock / Paul Jackson',bpm:100,bars:2,root:10,q:'min7',
+ {id:'chameleon',genero:'Jazz & Fusion',nivel:3,title:'Chameleon',artist:'Herbie Hancock',bassist:'Herbie Hancock / Paul Jackson',bpm:100,bars:2,root:10,q:'min7',fonteTab:'https://www.tabspace.com/chameleon-guitar-tabs-herbie-hancock.html',
   tip:'A linha de 12 notas em Bb dórico: aproximações cromáticas subindo pros acordes Bbm7 e Eb7.',
   notes:[[0,31],[1,32],[2,33],[3,34],[6,44],[9,46],[12,36],[13,37],[14,38],[15,39],[18,46],[21,49]]},
  {id:'the-chicken',genero:'Jazz & Fusion',nivel:3,title:'The Chicken',artist:'Jaco Pastorius',bassist:'Jaco Pastorius',bpm:112,bars:2,root:10,q:'dom7',
   tip:'Funk em Bb7 com a pegada do Jaco: notas fantasmas entre os acentos deixam a linha respirar.',
   notes:[[0,34],[2,37],[4,39],[6,40],[8,41],[10,39],[12,37],[14,34],[16,39],[18,41],[20,43],[22,44],[24,46],[26,44],[28,41],[30,39]]}
 ,
- {id:'smoke',genero:'Rock',nivel:1,title:'Smoke on the Water',artist:'Deep Purple',bassist:'Roger Glover',bpm:112,bars:2,root:7,q:'min',
+ {id:'smoke',genero:'Rock',nivel:1,title:'Smoke on the Water',artist:'Deep Purple',bassist:'Roger Glover',bpm:112,bars:2,root:7,q:'min',fonteTab:'https://www.ttabs.com/tabs.php?id=233001',
   tip:'O riff mais tocado do rock, seguindo a guitarra: Sol, Si bemol, Dó — e a virada com Ré bemol.',
   notes:[[0,43],[4,46],[6,48],[16,43],[20,46],[22,49],[24,48]]},
- {id:'sunshine',genero:'Rock',nivel:2,title:'Sunshine of Your Love',artist:'Cream',bassist:'Jack Bruce',bpm:115,bars:2,root:2,q:'min',
+ {id:'sunshine',genero:'Rock',nivel:2,title:'Sunshine of Your Love',artist:'Cream',bassist:'Jack Bruce',bpm:115,bars:2,root:2,q:'min',fonteTab:'https://tabs.ultimate-guitar.com/tab/cream/sunshine-of-your-love-bass-50970',
   tip:'Blues rock em Ré menor com a nota de passagem Ab que dá o tempero psicodélico.',
   notes:[[0,38],[3,38],[6,36],[8,38],[11,41],[14,44],[16,43],[19,38],[22,36],[24,38],[27,41],[30,44]]},
- {id:'give-it-away',genero:'Funk & Disco',nivel:2,title:'Give It Away',artist:'Red Hot Chili Peppers',bassist:'Flea',bpm:102,bars:2,root:4,q:'min',
+ {id:'give-it-away',genero:'Funk & Disco',nivel:2,title:'Give It Away',artist:'Red Hot Chili Peppers',bassist:'Flea',bpm:102,bars:2,root:4,q:'min',fonteTab:'https://www.ttabs.com/tabs.php?id=218220',
   tip:'Slap em Mi com oitavas estaladas. Use a técnica Slap na folha do som pra chegar perto.',
   notes:[[0,28],[2,40],[4,28],[6,40],[8,31],[10,33],[12,28],[14,40],[16,28],[18,40],[20,31],[22,35],[24,33],[26,31],[28,28]]},
- {id:'brick-house',genero:'Funk & Disco',nivel:2,title:'Brick House',artist:'Commodores',bassist:'Ronald LaPread',bpm:104,bars:2,root:9,q:'min7',
+ {id:'brick-house',genero:'Funk & Disco',nivel:2,title:'Brick House',artist:'Commodores',bassist:'Ronald LaPread',bpm:104,bars:2,root:9,q:'min7',fonteTab:'https://www.basstabz.com/brick-house/',
   tip:'Funk em Lá menor subindo a pentatônica e resolvendo com espaço. Bolso fundo, nota curta.',
   notes:[[0,33],[3,33],[6,36],[8,38],[11,40],[14,38],[16,36],[19,33],[22,31],[24,33]]},
- {id:'want-you-back',genero:'Pop',nivel:3,title:'I Want You Back',artist:'The Jackson 5',bassist:'Wilton Felder',bpm:99,bars:2,root:8,q:'maj',
-  completa:[{"nome": "Intro", "bars": 4, "notes": [[0, 32], [11, 34], [12, 36], [13, 39], [14, 41], [15, 37], [25, 34], [26, 36], [27, 37], [29, 38], [30, 39], [31, 40], [32, 41], [36, 36], [40, 37], [43, 32], [48, 34], [52, 39], [55, 32]]}, {"nome": "Verso", "bars": 4, "notes": [[0, 32], [11, 34], [12, 36], [13, 39], [14, 41], [15, 37], [25, 34], [26, 36], [27, 37], [29, 38], [30, 39], [31, 40], [32, 41], [36, 36], [40, 37], [43, 32], [48, 34], [52, 39], [55, 32]]}, {"nome": "Refrão", "bars": 5, "notes": [[2, 39], [3, 41], [4, 44], [5, 41], [6, 44], [8, 44], [11, 44], [12, 43], [15, 43], [16, 41], [17, 41], [19, 39], [21, 37], [22, 39], [23, 32], [24, 37], [27, 37], [28, 36], [31, 36], [32, 34], [33, 34], [35, 39], [37, 36], [38, 39], [39, 40], [40, 41], [44, 36], [48, 37], [51, 32], [56, 34], [60, 39], [63, 32]]}, {"nome": "Verso", "bars": 4, "notes": [[0, 32], [11, 34], [12, 36], [13, 39], [14, 41], [15, 37], [25, 34], [26, 36], [27, 37], [29, 38], [30, 39], [31, 40], [32, 41], [36, 36], [40, 37], [43, 32], [48, 34], [52, 39], [55, 32]]}, {"nome": "Refrão", "bars": 5, "notes": [[2, 39], [3, 41], [4, 44], [5, 41], [6, 44], [8, 44], [11, 44], [12, 43], [15, 43], [16, 41], [17, 41], [19, 39], [21, 37], [22, 39], [23, 32], [24, 37], [27, 37], [28, 36], [31, 36], [32, 34], [33, 34], [35, 39], [37, 36], [38, 39], [39, 40], [40, 41], [44, 36], [48, 37], [51, 32], [56, 34], [60, 39], [63, 32]]}, {"nome": "Ponte", "bars": 2, "notes": [[13, 32], [14, 32], [15, 32], [16, 32]]}, {"nome": "A cappella", "bars": 2, "notes": [[3, 39], [4, 44], [5, 36], [11, 37], [12, 41], [13, 32], [19, 39], [20, 44], [21, 36], [27, 37], [28, 41], [29, 32]]}, {"nome": "Final", "bars": 4, "notes": [[0, 41], [1, 44], [2, 48], [3, 36], [5, 39], [6, 43], [7, 37], [9, 41], [10, 44], [11, 32], [13, 36], [14, 39], [16, 41], [17, 44], [18, 48], [19, 36], [21, 39], [22, 43], [23, 37], [25, 41], [26, 44], [27, 32], [29, 36], [30, 39], [32, 41], [33, 44], [34, 48], [35, 36], [37, 39], [38, 43], [39, 37], [41, 41], [42, 44], [43, 32], [45, 36], [46, 39], [48, 41], [49, 44], [50, 48], [51, 36], [53, 39], [54, 43], [55, 37], [57, 41], [58, 44], [59, 32], [61, 36], [62, 39]]}],
+ {id:'want-you-back',genero:'Pop',nivel:3,title:'I Want You Back',artist:'The Jackson 5',bassist:'Wilton Felder',bpm:99,bars:2,root:8,q:'maj',fonteTab:'https://www.ttabs.com/tabs.php?id=253619',
+  completa:[{"nome": "Intro", "bars": 4, "notes": [[0, 32], [11, 34], [12, 36], [13, 39], [14, 41], [15, 37], [25, 34], [26, 36], [27, 37], [29, 38], [30, 39], [31, 40], [32, 41], [36, 36], [40, 37], [43, 32], [48, 34], [52, 39], [55, 32]]}, {"nome": "Refrão", "bars": 5, "notes": [[2, 39], [3, 41], [4, 44], [5, 41], [6, 44], [8, 44], [11, 44], [12, 43], [15, 43], [16, 41], [17, 41], [19, 39], [21, 37], [22, 39], [23, 32], [24, 37], [27, 37], [28, 36], [31, 36], [32, 34], [33, 34], [35, 39], [37, 36], [38, 39], [39, 40], [40, 41], [44, 36], [48, 37], [51, 32], [56, 34], [60, 39], [63, 32]]}],
   tip:'A descida do refrão em Lá bemol maior: Ab–G–F–Eb–Db–C–Bb–Ab, a escala descendo cantando junto. Fonte: transcrição publicada conferida em 30/12/2026.',
   notes:[[0,44],[3,43],[6,41],[8,39],[11,37],[14,36],[16,34],[19,32],[24,37],[27,39],[30,41]]},
- {id:'stayin-alive',genero:'Pop',nivel:1,title:"Stayin' Alive",artist:'Bee Gees',bassist:'Maurice Gibb',bpm:104,bars:2,root:5,q:'min7',
+ {id:'stayin-alive',genero:'Pop',nivel:1,title:"Stayin' Alive",artist:'Bee Gees',bassist:'Maurice Gibb',bpm:104,bars:2,root:5,q:'min7',fonteTab:'https://www.basstabz.com/stayin-alive/',
   tip:'Disco em Fá menor: tônica e oitava marchando sem parar. Regularidade é tudo.',
   notes:[[0,29],[2,41],[4,29],[6,41],[8,29],[10,41],[12,32],[14,34],[16,29],[18,41],[20,29],[22,41],[24,29],[26,41],[28,36],[30,34]]},
- {id:'so-what',genero:'Jazz & Fusion',nivel:2,title:'So What',artist:'Miles Davis',bassist:'Paul Chambers',bpm:136,bars:2,root:2,q:'min7',
+ {id:'so-what',genero:'Jazz & Fusion',nivel:2,title:'So What',artist:'Miles Davis',bassist:'Paul Chambers',bpm:136,bars:2,root:2,q:'min7',fonteTab:'https://musicnoteslib.com/artist/Miles_Davis-So_What-523759.html',
   tip:'A resposta do baixo em Ré dórico: sobe a escala e volta. Espaço e intenção, sem pressa.',
   notes:[[0,38],[4,40],[8,41],[12,43],[16,45],[20,43],[24,41],[28,40]]},
- {id:'cantaloupe',genero:'Jazz & Fusion',nivel:2,title:'Cantaloupe Island',artist:'Herbie Hancock',bassist:'Ron Carter',bpm:120,bars:2,root:5,q:'min7',
+ {id:'cantaloupe',genero:'Jazz & Fusion',nivel:2,title:'Cantaloupe Island',artist:'Herbie Hancock',bassist:'Ron Carter',bpm:120,bars:2,root:5,q:'min7',fonteTab:'https://www.guitartabs.cc/tabs/h/herbie_hancock/cantaloupe_island_btab.html',
   tip:'Vamp em Fá menor: tônica, terça menor e quarta desenhando o acorde com elegância.',
   notes:[[0,29],[4,32],[8,34],[12,32],[16,29],[20,32],[24,36],[28,34]]},
- {id:'stir-it-up',genero:'Reggae',nivel:1,title:'Stir It Up',artist:'Bob Marley',bassist:'Aston “Family Man” Barrett',bpm:76,bars:2,root:9,q:'maj',
+ {id:'stir-it-up',genero:'Reggae',nivel:1,title:'Stir It Up',artist:'Bob Marley',bassist:'Aston “Family Man” Barrett',bpm:76,bars:2,root:9,q:'maj',fonteTab:'https://www.Bigbasstabs.com/bob_marley_bass_tabs/stir_it_up_ver_5.html',
   tip:'O riff do Family Man em Lá maior: Lá–Dó#–Ré–Dó#–Ré–Fá#–Lá–Ré–Mi–Si–Sol#. Fonte: tablatura publicada conferida em 30/12/2026.',
   notes:[[0,33],[6,37],[8,38],[11,37],[14,38],[16,42],[19,45],[22,38],[24,40],[27,47],[30,44]]},
  {id:'is-this-love',genero:'Reggae',nivel:1,title:'Is This Love',artist:'Bob Marley',bassist:'Aston “Family Man” Barrett',bpm:122,bars:2,root:6,q:'min',
   tip:'O loop da música em Fá# menor: F#m–D–A–E/Sol#, com o baixo descendo Lá–Sol#–Fá# pra fechar o ciclo. Andamento original ~122 BPM. Fonte: cifra/partitura publicada conferida em 30/12/2026.',
   notes:[[0,30],[6,37],[8,38],[14,45],[16,33],[22,40],[24,32],[28,30]]},
- {id:'garota-ipanema',genero:'Samba & Bossa',nivel:1,title:'Garota de Ipanema',artist:'Tom Jobim',bassist:'padrão clássico de bossa',padrao:true,bpm:130,bars:2,root:5,q:'maj7',
+ {id:'garota-ipanema',genero:'Samba & Bossa',nivel:1,title:'Garota de Ipanema',artist:'Tom Jobim',bassist:'padrão clássico de bossa',padrao:true,bpm:130,bars:2,root:5,q:'maj7',fonteTab:'https://www.cifraclub.com.br/tom-jobim/garota-de-ipanema/tabs-baixo/',
   tip:'Padrão de bossa no tom original (Fá maior): tônica e quinta alternando com antecipação. Não é transcrição da gravação — é o desenho clássico do estilo.',
   notes:[[0,41],[6,36],[8,41],[14,36],[16,43],[22,38],[24,43],[30,38]]},
  {id:'mas-que-nada',genero:'Samba & Bossa',nivel:2,title:'Mas Que Nada',artist:'Jorge Ben Jor',bassist:'padrão de samba-rock',padrao:true,bpm:128,bars:2,root:7,q:'min7',
   tip:'Padrão de samba-rock no tom do Jorge Ben (Sol menor — a versão do Sergio Mendes é em Fá menor): o baixo marca as fundamentais Gm7–Cm7–F7–Gm7–D7 do refrão. Fonte: cifra publicada conferida em 30/12/2026.',
   notes:[[0,31],[6,38],[8,36],[14,43],[16,41],[22,36],[24,31],[30,38]]},
- {id:'trooper',genero:'Metal',nivel:2,title:'The Trooper',artist:'Iron Maiden',bassist:'Steve Harris',bpm:162,bars:2,root:4,q:'min',
+ {id:'trooper',genero:'Metal',nivel:2,title:'The Trooper',artist:'Iron Maiden',bassist:'Steve Harris',bpm:162,bars:2,root:4,q:'min',fonteTab:'https://tabs.ultimate-guitar.com/tab/iron-maiden/the-trooper-bass-819772',
   tip:'O galope do Harris: semicolcheias em Mi com dois dedos alternando. Comece a 60% da velocidade.',
   notes:[[0,28],[1,28],[2,28],[4,28],[5,28],[6,28],[8,28],[9,28],[10,28],[12,31],[13,31],[14,31],[16,28],[17,28],[18,28],[20,28],[21,28],[22,28],[24,26],[25,26],[26,26],[28,24],[29,24],[30,24]]},
- {id:'orion',genero:'Metal',nivel:3,title:'Orion (introdução)',artist:'Metallica',bassist:'Cliff Burton',bpm:120,bars:2,root:4,q:'min',
+ {id:'orion',genero:'Metal',nivel:3,title:'Orion (introdução)',artist:'Metallica',bassist:'Cliff Burton',bpm:120,bars:2,root:4,q:'min',fonteTab:'https://basstabs.org/wp-content/uploads/2025/04/Metallica-Orion-bass-tab-1.pdf',
   tip:'O arpejo de abertura do Cliff: Mi menor desenhado com calma antes da tempestade.',
   notes:[[0,28],[4,35],[8,40],[12,43],[16,47],[20,43],[24,40],[28,35]]},
- {id:'money',genero:'Rock',nivel:2,title:'Money',artist:'Pink Floyd',bassist:'Roger Waters',bpm:123,bars:2,root:11,q:'min',
+ {id:'money',genero:'Rock',nivel:2,title:'Money',artist:'Pink Floyd',bassist:'Roger Waters',bpm:123,bars:2,root:11,q:'min',fonteTab:'https://tabs.ultimate-guitar.com/tab/pink-floyd/money-bass-1516923',
   tip:'Riff em 7/4 no original (aqui em 2 compassos de estudo): Si, oitava, Fá#, Si, Fá# grave, Lá, Si, Ré. Fonte: tablatura publicada conferida em 30/12/2026.',
   notes:[[0,35],[4,47],[8,42],[12,35],[16,30],[20,33],[24,35],[28,38]]},
- {id:'super-freak',genero:'Funk & Disco',nivel:2,title:'Super Freak',artist:'Rick James',bassist:'Oscar Alston',bpm:132,bars:2,root:9,q:'min7',
+ {id:'super-freak',genero:'Funk & Disco',nivel:2,title:'Super Freak',artist:'Rick James',bassist:'Oscar Alston',bpm:132,bars:2,root:9,q:'min7',fonteTab:'https://tabs.ultimate-guitar.com/tab/rick-james/super-freak-bass-2324717',
   tip:'Riff principal com hammer-on Dó→Ré na corda Lá, descendo Si–Lá e respondendo Mi–Sol. Fonte: tablatura publicada conferida em 30/12/2026.',
   notes:[[0,36],[2,38],[4,36],[6,35],[8,33],[12,28],[14,31],[16,35],[18,33],[20,36],[22,38],[24,36],[26,35],[28,33],[30,35]]},
- {id:'my-girl',genero:'Pop',nivel:1,title:'My Girl',artist:'The Temptations',bassist:'James Jamerson',bpm:105,bars:2,root:0,q:'maj',
+ {id:'my-girl',genero:'Pop',nivel:1,title:'My Girl',artist:'The Temptations',bassist:'James Jamerson',bpm:105,bars:2,root:0,q:'maj',fonteTab:'https://www.ttabs.com/tabs.php?id=84716',
   tip:'A subida da intro: Dó–Ré–Mi–Fá em semínimas, duas vezes. Simples e inesquecível. Fonte: transcrição publicada conferida em 30/12/2026.',
   notes:[[0,36],[4,38],[8,40],[12,41],[16,36],[20,38],[24,40],[28,41]]},
- {id:'walking-moon',genero:'Reggae',nivel:1,title:'Walking on the Moon',artist:'The Police',bassist:'Sting',bpm:146,bars:2,root:2,q:'min7',
+ {id:'walking-moon',genero:'Reggae',nivel:1,title:'Walking on the Moon',artist:'The Police',bassist:'Sting',bpm:146,bars:2,root:2,q:'min7',fonteTab:'https://www.guitartabs.cc/tabs/t/the_police/walking_on_the_moon_btab_ver_3.html',
   tip:'Riff de três notas com muito ar: Dó, Dó, Ré… e a resposta Fá–Mi–Dó. O silêncio é metade da linha. Fonte: tablatura publicada conferida em 30/12/2026.',
   notes:[[0,36],[6,36],[10,38],[16,41],[22,40],[26,36]]}
 
@@ -1699,6 +1700,8 @@ function renderSongPanel(){
   $('songBarLabel').textContent=(secLabel.nome?secLabel.nome+' · ':'')+`${songBar+1}/${songTotalBars(song)}`;
   $('songTempoVal').textContent=`${state.bpm} BPM × ${state.speedPct}% = ${effectiveBpm()}`;
   $('songPlayBtn').textContent=isPlaying?'■ PARAR O LOOP':'▶ TOCAR EM LOOP';
+  const ft=$('songFonteLink');
+  if(ft){ft.style.display=song.fonteTab?'':'none';if(song.fonteTab)ft.href=song.fonteTab;}
   const yt=$('songYoutubeLink');
   if(yt&&song)yt.href='https://www.youtube.com/results?search_query='+encodeURIComponent(termoBusca(song)+(song.importada?' bass line':''));
   const pv=$('songPreviewBtn');
