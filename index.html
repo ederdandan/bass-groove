@@ -299,7 +299,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.5.4</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.6.0</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -645,7 +645,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.5.4</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.6.0</div>
           </div>
         </div>
         <div class="subcard">
@@ -672,7 +672,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.5.4</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.6.0</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -703,7 +703,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='4.5.4';
+const VERSION='4.6.0';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -1819,7 +1819,8 @@ function scheduleStep(stepGlobal,when){
   if(song){
     const barIdx=Math.floor(stepGlobal/16)%song.bars;
     const step=stepGlobal%16;
-    const t=when;
+    const swingGeneros={'Funk & Disco':.18,'Samba & Bossa':.22,'Jazz & Fusion':.25,'Reggae':.12};
+    const t=when+((step%2===1)?stepDur()*(swingGeneros[song.genero]||0):0);
     const bateria={
       'Rock':{kick:[0,8],snare:[4,12],hat:[0,2,4,6,8,10,12,14]},
       'Metal':{kick:[0,4,8,12],snare:[4,12],hat:[0,2,4,6,8,10,12,14]},
@@ -1836,14 +1837,19 @@ function scheduleStep(stepGlobal,when){
     if(bateria.kick.includes(step))playDrum(['Samba & Bossa','Samba & Pagode','Forró & Sertanejo'].includes(song.genero)?'zabumba':'kick',t);
     if(bateria.snare.includes(step))playDrum('snare',t);
     if(bateria.hat.includes(step))playDrum(['Samba & Bossa','Samba & Pagode','Forró & Sertanejo'].includes(song.genero)?'pandeiro':'hat',t);
-    if(song.shaker16)playDrum('shaker',t);
-    if(step===0&&!song.semAcorde)playHarmony({off:(song.root-state.root+12)%12,q:song.q},t);
+    const funky=['Funk & Disco'].includes(song.genero);
+    if(song.shaker16||funky)playDrum('shaker',t);
+    if(song.genero==='Reggae'&&(step===4||step===12))
+      playHarmony({off:(song.root-state.root+12)%12,q:song.q},t);
+    else if(step===0&&!song.semAcorde&&!funky&&song.genero!=='Reggae')
+      playHarmony({off:(song.root-state.root+12)%12,q:song.q},t);
     const found=song.notes.find(([st])=>st===barIdx*16+step);
     let note=null;
     if(found){
       const midi=found[1],p=findPosition(midi);
       note={si:p?p.si:-1,fret:p?p.fret:-1,midi,ghost:false};
-      playBassNote(midi,t,song.curto?Math.max(.12,stepDur()*.9):Math.max(.24,stepDur()*1.8),1,false);
+      const curto=song.curto||['Funk & Disco','Pop','Reggae'].includes(song.genero);
+      playBassNote(midi,t,curto?Math.max(.12,stepDur()*.9):Math.max(.24,stepDur()*1.8),1,false);
     }
     visualQueue.push({time:t,step,barIdx,note,kick:bateria.kick.includes(step),
       noteMs:note?Math.min(420,stepDur()*1800):0,song:true});
