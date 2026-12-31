@@ -299,7 +299,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.5.2</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.5.3</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -645,7 +645,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.5.2</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.5.3</div>
           </div>
         </div>
         <div class="subcard">
@@ -672,7 +672,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.5.2</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.5.3</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -703,7 +703,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='4.5.2';
+const VERSION='4.5.3';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -799,7 +799,8 @@ const SONGS=[
   tip:'Espaço e precisão: notas curtas, oitava no tempo 2 e a descida Bb–A–G resolvendo no Mi.',
   notes:[[0,28],[2,28],[4,40],[6,28],[8,31],[10,28],[12,33],[14,35],[16,34],[18,33],[20,31],[22,28]]},
  {id:'billie-jean',genero:'Pop',nivel:2,title:'Billie Jean',artist:'Michael Jackson',bassist:'Louis Johnson',bpm:117,bars:2,root:6,q:'min7',
-  tip:'O loop perfeito: colcheias constantes desenhando F#m. Resistência e regularidade são o exercício.',
+  tip:'O loop perfeito: colcheias constantes desenhando F#m, notas curtas e secas, com a cabasa em semicolcheias por cima. Bateria conferida: bumbo 1 e 3, caixa 2 e 4 (Ndugu Chancler).',
+  shaker16:true,semAcorde:true,curto:true,
   notes:[[0,30],[2,37],[4,40],[6,42],[8,40],[10,37],[12,35],[14,37],[16,38],[18,37],[20,35],[22,37],[24,30],[26,37],[28,40],[30,42]]},
  {id:'good-times',genero:'Funk & Disco',nivel:2,title:'Good Times',artist:'Chic',bassist:'Bernard Edwards',bpm:110,bars:2,root:4,q:'min7',
   tip:'Disco em Mi dórico: a linha sobe pela escala e antecipa o compasso seguinte. Crisp e abafado.',
@@ -1815,7 +1816,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 function scheduleStep(stepGlobal,when){
   const song=getSong();
-  if(song&&state.activeTab==='grooves'){
+  if(song){
     const barIdx=Math.floor(stepGlobal/16)%song.bars;
     const step=stepGlobal%16;
     const t=when;
@@ -1835,13 +1836,14 @@ function scheduleStep(stepGlobal,when){
     if(bateria.kick.includes(step))playDrum(['Samba & Bossa','Samba & Pagode','Forró & Sertanejo'].includes(song.genero)?'zabumba':'kick',t);
     if(bateria.snare.includes(step))playDrum('snare',t);
     if(bateria.hat.includes(step))playDrum(['Samba & Bossa','Samba & Pagode','Forró & Sertanejo'].includes(song.genero)?'pandeiro':'hat',t);
-    if(step===0)playHarmony({off:(song.root-state.root+12)%12,q:song.q},t);
+    if(song.shaker16)playDrum('shaker',t);
+    if(step===0&&!song.semAcorde)playHarmony({off:(song.root-state.root+12)%12,q:song.q},t);
     const found=song.notes.find(([st])=>st===barIdx*16+step);
     let note=null;
     if(found){
       const midi=found[1],p=findPosition(midi);
       note={si:p?p.si:-1,fret:p?p.fret:-1,midi,ghost:false};
-      playBassNote(midi,t,Math.max(.24,stepDur()*1.8),1,false);
+      playBassNote(midi,t,song.curto?Math.max(.12,stepDur()*.9):Math.max(.24,stepDur()*1.8),1,false);
     }
     visualQueue.push({time:t,step,barIdx,note,kick:bateria.kick.includes(step),
       noteMs:note?Math.min(420,stepDur()*1800):0,song:true});
