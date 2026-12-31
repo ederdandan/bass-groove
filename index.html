@@ -299,7 +299,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.6.0</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.7.0</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -645,7 +645,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.6.0</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.7.0</div>
           </div>
         </div>
         <div class="subcard">
@@ -672,7 +672,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.6.0</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.7.0</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -703,7 +703,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='4.6.0';
+const VERSION='4.7.0';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -1581,10 +1581,22 @@ function applyThemeFont(){
   if(meta)meta.content=state.theme==='dark'?'#0b0d10':state.theme==='light'?'#f4f1ea':'#e9dfc9';
 }
 
+function songTotalBars(song){return song.completa?song.completa.reduce((a,x)=>a+x.bars,0):song.bars;}
+function songSecaoEm(song,barGlobal){
+  if(!song.completa)return{nome:null,barNaSecao:barGlobal,notes:song.notes};
+  let acc=0;
+  for(const sec of song.completa){
+    if(barGlobal<acc+sec.bars)return{nome:sec.nome,barNaSecao:barGlobal-acc,notes:sec.notes};
+    acc+=sec.bars;
+  }
+  const ult=song.completa[song.completa.length-1];
+  return{nome:ult.nome,barNaSecao:0,notes:ult.notes};
+}
 function songNotesInBar(song,barIdx){
   const notes={};
-  song.notes.forEach(([step,midi])=>{
-    if(Math.floor(step/16)===barIdx){
+  const sec=songSecaoEm(song,barIdx);
+  sec.notes.forEach(([step,midi])=>{
+    if(Math.floor(step/16)===sec.barNaSecao){
       const p=findPosition(midi);
       notes[step%16]={si:p?p.si:-1,fret:p?p.fret:-1,midi,ghost:false};
     }
@@ -1679,10 +1691,11 @@ function renderSongPanel(){
   const song=getSong(),panel=$('songPanel');
   panel.style.display=song?'':'none';
   if(!song)return;
-  songBar=((songBar%song.bars)+song.bars)%song.bars;
+  songBar=((songBar%songTotalBars(song))+songTotalBars(song))%songTotalBars(song);
   $('songTitle').textContent=`${song.title} — ${song.artist} · baixo de ${song.bassist}`;
   $('songTip').textContent=song.tip;
-  $('songBarLabel').textContent=`${songBar+1}/${song.bars}`;
+  const secLabel=songSecaoEm(song,songBar);
+  $('songBarLabel').textContent=(secLabel.nome?secLabel.nome+' · ':'')+`${songBar+1}/${songTotalBars(song)}`;
   $('songTempoVal').textContent=`${state.bpm} BPM × ${state.speedPct}% = ${effectiveBpm()}`;
   $('songPlayBtn').textContent=isPlaying?'■ PARAR O LOOP':'▶ TOCAR EM LOOP';
   const yt=$('songYoutubeLink');
@@ -1817,7 +1830,7 @@ document.addEventListener('visibilitychange',()=>{
 function scheduleStep(stepGlobal,when){
   const song=getSong();
   if(song){
-    const barIdx=Math.floor(stepGlobal/16)%song.bars;
+    const barIdx=Math.floor(stepGlobal/16)%songTotalBars(song);
     const step=stepGlobal%16;
     const swingGeneros={'Funk & Disco':.18,'Samba & Bossa':.22,'Jazz & Fusion':.25,'Reggae':.12};
     const t=when+((step%2===1)?stepDur()*(swingGeneros[song.genero]||0):0);
@@ -1843,7 +1856,8 @@ function scheduleStep(stepGlobal,when){
       playHarmony({off:(song.root-state.root+12)%12,q:song.q},t);
     else if(step===0&&!song.semAcorde&&!funky&&song.genero!=='Reggae')
       playHarmony({off:(song.root-state.root+12)%12,q:song.q},t);
-    const found=song.notes.find(([st])=>st===barIdx*16+step);
+    const secAtual=songSecaoEm(song,barIdx);
+    const found=secAtual.notes.find(([st])=>st===secAtual.barNaSecao*16+step);
     let note=null;
     if(found){
       const midi=found[1],p=findPosition(midi);
