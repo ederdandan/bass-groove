@@ -215,7 +215,9 @@
   #tab-rig.sheet-open{padding-top:0}
   #tab-rig .sheet-head{position:sticky;top:0;background:var(--bg);padding:14px 2px 10px;z-index:20;
     box-shadow:0 10px 14px -10px rgba(0,0,0,.35)}
-  .song-item{display:flex;flex-direction:column;gap:4px}
+  .song-item{display:flex;flex-direction:column;gap:4px;position:relative}
+  .song-item .chip-btn{padding-right:58px}
+  .song-fav{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0}
   #songSearch{position:sticky;top:118px;z-index:30}
   #songGenreFilters{position:sticky;top:164px;z-index:29;background:var(--card);padding:6px 0}
   .song-actions{display:flex;gap:6px}
@@ -301,7 +303,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.10.0</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.10.1</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -648,7 +650,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.10.0</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.10.1</div>
           </div>
         </div>
         <div class="subcard">
@@ -675,7 +677,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.10.0</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.10.1</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -706,7 +708,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='4.10.0';
+const VERSION='4.10.1';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -1655,7 +1657,7 @@ function renderSongs(){
          <button type="button" class="toggle-pill" data-fav="${song.id}" aria-label="Favoritar ${song.title}" style="flex:0 0 44px">${songFavoritas.has(song.id)?'★':'☆'}</button>
          <a class="toggle-pill" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center"
             href="https://www.youtube.com/results?search_query=${encodeURIComponent(termoBusca(song)+(song.importada?' bass line':''))}">▶ COMPLETA ↗</a>
-       </div>`:`<button type="button" class="toggle-pill" data-fav="${song.id}" aria-label="Favoritar ${song.title}" style="align-self:flex-end;flex:0 0 44px;margin-top:-38px">${songFavoritas.has(song.id)?'★':'☆'}</button>`}
+       </div>`:`<button type="button" class="toggle-pill song-fav" data-fav="${song.id}" aria-label="Favoritar ${song.title}">${songFavoritas.has(song.id)?'★':'☆'}</button>`}
      </div>`).join(''));
   }).join('');
   list.querySelectorAll('[data-genero-toggle]').forEach(b=>b.addEventListener('click',()=>{
