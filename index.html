@@ -216,6 +216,8 @@
   #tab-rig .sheet-head{position:sticky;top:0;background:var(--bg);padding:14px 2px 10px;z-index:20;
     box-shadow:0 10px 14px -10px rgba(0,0,0,.35)}
   .song-item{display:flex;flex-direction:column;gap:4px}
+  #songSearch{position:sticky;top:118px;z-index:30}
+  #songGenreFilters{position:sticky;top:164px;z-index:29;background:var(--card);padding:6px 0}
   .song-actions{display:flex;gap:6px}
   .song-actions .toggle-pill{flex:1;justify-content:center;font-size:calc(10px * var(--fs,1));padding:6px 8px}
   .song-genre{font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));letter-spacing:.1em;
@@ -299,7 +301,7 @@
   <circle cx="370" cy="152" r="27" fill="none" stroke="#06202a" stroke-width="6"/>
 </svg></div>
       <div class="brand-text">
-        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.9.10</span></span>
+        <span class="brand-title">BASS GROOVE <span class="ver" id="verLabel">v4.10.0</span></span>
         <button id="rigBadgeBtn" class="rig-badge" type="button" title="Abrir o som do baixo">P-Bass · SVT 8x10</button>
       </div>
     </div>
@@ -646,7 +648,7 @@
           <div>
             <div style="font-weight:800;font-size:calc(17px * var(--fs,1))">Bass Groove</div>
             <div class="sub" style="font-size:calc(12px * var(--fs,1));color:var(--muted)">Estúdio de contrabaixo · grooves com banda, escalas, afinador e som gravado</div>
-            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.9.10</div>
+            <div class="sub" style="font-family:var(--font-mono);font-size:calc(11px * var(--fs,1));color:var(--amber);margin-top:3px">v4.10.0</div>
           </div>
         </div>
         <div class="subcard">
@@ -673,7 +675,7 @@
             </div>
           </div>
           <div class="settings-row">
-            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.9.10</div></div>
+            <div><div class="lab">Versão</div><div class="sub" id="aboutVer">Bass Groove v4.10.0</div></div>
             <div class="seg"><button type="button" id="updateBtn">Buscar atualização</button></div>
           </div>
           <div class="settings-row">
@@ -704,7 +706,7 @@ window.__GF_SAMPLES={"finger": {"24": "//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function(){
 'use strict';
-const VERSION='4.9.10';
+const VERSION='4.10.0';
 const $=id=>document.getElementById(id);
 const NOTE_SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const NOTE_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -927,7 +929,9 @@ async function tocarPreview(id){
     if(btn){btn.textContent='🎧 INDISPONÍVEL';setTimeout(()=>renderSongs(),3000);}
   }
 }
-let songFiltroGenero='Todos',songFiltroNivel=0,songBusca='',songFiltroArtista='',songFiltroBaixista='';
+let songFiltroGenero='Todos';
+const generosFechados=new Set(['Importadas']);
+let songFiltroNivel=0,songBusca='',songFiltroArtista='',songFiltroBaixista='';
 let songFiltroAndamento='',songOrdenacao='nivel',songSoFavoritas=false;
 let songFavoritas=new Set(JSON.parse(localStorage.getItem('bassgroove_favoritas')||'[]'));
 try{JSON.parse(localStorage.getItem('bassgroove_importadas')||'[]').forEach(x=>SONGS.push(x));}catch(e){}
@@ -1642,17 +1646,23 @@ function renderSongs(){
       songOrdenacao==='nome'?a.title.localeCompare(b.title):
       songOrdenacao==='bpm'?a.bpm-b.bpm:a.nivel-b.nivel||a.title.localeCompare(b.title));
     if(!doGenero.length)return '';
-    return `<div class="song-genre">${g}</div>`+doGenero.map(song=>
+    const fechado=generosFechados.has(g)&&songFiltroGenero==='Todos'&&!busca;
+    return `<button type="button" class="song-genre" data-genero-toggle="${g}" style="width:100%;text-align:left;background:none;border:none;cursor:pointer">${fechado?'▸':'▾'} ${g} (${doGenero.length})</button>`+(fechado?'':doGenero.map(song=>
     `<div class="song-item">
        <button type="button" class="chip-btn cyan ${activeSong===song.id?'active':''}" data-song="${song.id}"><strong>${activeSong===song.id&&isPlaying?'■ TOCANDO — toque pra parar · ':''}${song.title} · ${song.bpm} BPM</strong><span>${'●'.repeat(song.nivel)}${'○'.repeat(3-song.nivel)} nível ${song.nivel} · ${song.artist} — baixo de ${song.bassist} · ${song.importada?'importada do seu arquivo':song.padrao?'padrão no tom original':'✓ linha conferida'}</span></button>
-       <div class="song-actions">
+       ${activeSong===song.id?`<div class="song-actions">
          <button type="button" class="toggle-pill" data-preview="${song.id}">${previewTocando===song.id?'■ PARAR':'🎧 PREVIEW 30s'}</button>
          <button type="button" class="toggle-pill" data-fav="${song.id}" aria-label="Favoritar ${song.title}" style="flex:0 0 44px">${songFavoritas.has(song.id)?'★':'☆'}</button>
          <a class="toggle-pill" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center"
             href="https://www.youtube.com/results?search_query=${encodeURIComponent(termoBusca(song)+(song.importada?' bass line':''))}">▶ COMPLETA ↗</a>
-       </div>
-     </div>`).join('');
+       </div>`:`<button type="button" class="toggle-pill" data-fav="${song.id}" aria-label="Favoritar ${song.title}" style="align-self:flex-end;flex:0 0 44px;margin-top:-38px">${songFavoritas.has(song.id)?'★':'☆'}</button>`}
+     </div>`).join(''));
   }).join('');
+  list.querySelectorAll('[data-genero-toggle]').forEach(b=>b.addEventListener('click',()=>{
+    const g=b.dataset.generoToggle;
+    if(generosFechados.has(g))generosFechados.delete(g);else generosFechados.add(g);
+    renderSongs();
+  }));
   list.querySelectorAll('[data-fav]').forEach(btn=>{
     btn.addEventListener('click',e=>{
       e.stopPropagation();
